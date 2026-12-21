@@ -126,6 +126,12 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--nl);border-radius:5px;pad
 .acts{display:flex;gap:10px;flex-wrap:wrap}
 .acts .ghost{border-color:var(--nl);color:var(--nink)}
 .acts .ghost:hover{border-color:var(--nink)}
+.kakao{background:#fee500;color:#191600;border:1px solid #fee500;font-weight:750;padding:10px 20px}
+.kakao:hover{background:#f5db00}
+.sharehint{margin:10px 0 0;color:var(--nmute)}
+.invite-axes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;margin:20px 0 26px;padding-block:16px;border-block:1px solid var(--nl)}
+.invite-axes span{display:flex;justify-content:space-between;gap:8px;color:#c9cfd4;font-size:15px}
+.invite-axes b{color:var(--nink);font-variant-numeric:tabular-nums}
 
 /* paper sections */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3vw,32px)}
@@ -243,6 +249,18 @@ ul.qs .qx{font-size:15px;line-height:1.45}
 <div class="dial" id="dial0"></div>
 </section>
 
+<section id="invite" class="res" hidden>
+<div>
+<p class="eyebrow">친구가 공유한 테스트 결과</p>
+<h1 class="verdict" id="ivd" tabindex="-1"></h1>
+<p class="typeline" id="itype"></p>
+<div class="invite-axes" id="iaxes"></div>
+<p class="lead">당신은 어떨까요? 36개 문항에 답하고 나의 정치 성향을 확인해 보세요.</p>
+<div class="acts"><button class="pri" id="join">나도 테스트하기</button><button class="ghost" id="joinnew" hidden>새 테스트 시작</button></div>
+</div>
+<div class="dial" id="idial"></div>
+</section>
+
 <section id="profile" class="prof" hidden>
 <h2 tabindex="-1" id="ph">먼저 두 가지만 알려주세요</h2>
 <p class="lead">연령대와 성별은 집단별 통계에만 쓰입니다. 이름은 저장하지 않으며, 원하지 않으면 ‘밝히지 않음’을 고르세요.</p>
@@ -276,8 +294,10 @@ ul.qs .qx{font-size:15px;line-height:1.45}
 <h1 class="verdict" id="vd" tabindex="-1"></h1>
 <p class="typeline" id="tline"></p>
 <p class="lead" id="vdesc"></p>
-<div class="acts"><button class="pri" id="copy">결과 복사</button><button class="ghost" id="redo">다시 하기</button><span class="mute small" id="cst" role="status" aria-live="polite" style="align-self:center"></span></div>
-<textarea id="cpt" readonly hidden style="width:100%;margin-top:12px;font:inherit;font-size:14px;border-radius:10px;padding:10px;background:var(--night2);color:var(--nink);border:1px solid var(--nl)" rows="3" aria-label="결과 텍스트"></textarea>
+<div class="acts"><button class="kakao" id="kshare">카카오톡 공유</button><button class="ghost" id="copy">결과·링크 복사</button><button class="ghost" id="redo">다시 하기</button></div>
+<p class="sharehint small">휴대폰은 공유 메뉴에서 카카오톡을 선택하세요. PC에서는 결과·링크를 복사해 채팅방에 붙여넣을 수 있습니다.</p>
+<p class="mute small" id="cst" role="status" aria-live="polite"></p>
+<textarea id="cpt" readonly hidden style="width:100%;margin-top:12px;font:inherit;font-size:14px;border-radius:10px;padding:10px;background:var(--night2);color:var(--nink);border:1px solid var(--nl)" rows="6" aria-label="공유할 결과와 참여 링크"></textarea>
 <p id="sst" role="status" aria-live="polite"></p>
 </div>
 <div class="dial" id="dial1"></div>
@@ -480,6 +500,7 @@ const setNeedle=(el,s)=>{const n=el.querySelector('.needle');n.style.transform=`
 
 function show(s,focus){
   st.scr=s;
+  $('invite').hidden=true;
   for(const k of['intro','profile','quiz','result'])$(k).hidden=k!==s;
   $('detail').hidden=s!=='result';$('method').hidden=s==='quiz'||s==='profile';
   if(s==='profile')drawP();if(s==='quiz')drawQ();if(s==='result'){drawR();submit()}save();
@@ -540,6 +561,7 @@ function score(A=st.a){
 }
 function drawR(){
   const r=score(),d=$('dial1');
+  $('cst').textContent='';$('cpt').hidden=true;
   $('vd').textContent=NAMES[r.band];$('vd').style.color=BCOL[r.band];
   $('vdesc').textContent=DESC[r.band];
   dial(d,sg(r.tot),'종합 점수',`종합 점수 ${sg(r.tot)}, ${NAMES[r.band]} 구간`);
@@ -566,6 +588,74 @@ function matchType(r){
   const ok=T.filter(x=>x.r==='none'||(x.r==='left'&&r.rL>=.5)||(x.r==='right'&&r.rR>=.5));
   return ok.map(x=>({x,d:Math.hypot(ax.e-x.c[0],ax.s-x.c[1],ax.g-x.c[2],ax.i-x.c[3])})).sort((a,b)=>a.d-b.d);
 }
+
+function shareData(){
+  const r=score(),type=matchType(r)[0].x;
+  const url=new URL(document.querySelector('meta[property="og:url"]').content);
+  url.hash='result='+[1,r.band,r.tot,...r.axes.map(([,v])=>v),type.k].join('.');
+  const text=`나는 ${NAMES[r.band]} (종합 ${sg(r.tot)}) · ${type.n}\n`+
+    r.axes.map(([k,v])=>`${AX[k]} ${sg(v)}`).join(' · ')+
+    '\n\n너는 어떤 정치 성향일까? 나도 테스트하기';
+  return {title:'정치 성향 스펙트럼 테스트',text,url:url.href};
+}
+
+async function copyShare(data,forKakao=false){
+  const text=`${data.title}\n${data.text}\n${data.url}`,ta=$('cpt');
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}catch(e){
+    ta.hidden=false;ta.value=text;ta.focus();ta.select();
+    try{ok=document.execCommand('copy')}catch(e2){}
+  }
+  if(ok){
+    ta.hidden=true;
+    $('cst').textContent=forKakao?'복사했습니다. 카카오톡 채팅방에 붙여넣어 보내세요.':'결과와 참여 링크를 복사했습니다.';
+  }else{
+    $('cst').textContent='아래 내용을 복사해 카카오톡 채팅방에 붙여넣으세요.';
+  }
+}
+
+async function shareKakao(){
+  const data=shareData();
+  $('cst').textContent='';$('cpt').hidden=true;
+  if(typeof navigator.share==='function'){
+    try{
+      if(!navigator.canShare||navigator.canShare(data)){
+        await navigator.share(data);
+        return;
+      }
+    }catch(e){if(e.name==='AbortError')return}
+  }
+  await copyShare(data,true);
+}
+
+function readInvite(){
+  if(!location.hash.startsWith('#result='))return null;
+  const fields=location.hash.slice(8).split('.');
+  if(fields.length!==8||fields[0]!=='1')return null;
+  const numbers=fields.slice(1,7);
+  if(numbers.some(v=>!(/^-?\d{1,3}$/).test(v)))return null;
+  const [band,tot,...axes]=numbers.map(Number),type=T.find(t=>t.k===fields[7]);
+  if(band<0||band>=NAMES.length||[tot,...axes].some(v=>Math.abs(v)>100)||!type)return null;
+  return {band,tot,axes,type};
+}
+
+function showInvite(r){
+  for(const k of['intro','profile','quiz','result'])$(k).hidden=true;
+  $('detail').hidden=true;$('method').hidden=false;$('invite').hidden=false;
+  $('ivd').textContent=NAMES[r.band];$('ivd').style.color=BCOL[r.band];
+  $('itype').textContent=r.type.n;
+  $('iaxes').innerHTML=Object.values(AX).map((label,i)=>`<span>${label}<b>${sg(r.axes[i])}</b></span>`).join('');
+  dial($('idial'),sg(r.tot),'친구의 종합 점수',`친구의 종합 점수 ${sg(r.tot)}, ${NAMES[r.band]} 구간`);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>setNeedle($('idial'),r.tot)));
+  $('join').textContent=st.scr==='result'?'내 결과 보기':st.scr==='quiz'||st.scr==='profile'?'내 테스트 이어하기':'나도 테스트하기';
+  $('joinnew').hidden=st.scr!=='result';
+  scrollTo({top:0});
+}
+
+function leaveInvite(){
+  history.replaceState(history.state,'',location.pathname+location.search);
+}
+
 function drawExtra(r){
   const m=matchType(r),b=m[0].x;
   $('tline').innerHTML=`가장 가까운 사상 유형 <b>${esc(b.n)}</b>`;
@@ -610,6 +700,8 @@ $('all').innerHTML=Q.map((q,j)=>`<li><span class="tag ${q[2]<0?'tl':'tr'}">${j+1
 
 const HAS_DB=!!window.claude?.use;
 $('start').onclick=()=>{if(HAS_DB)show('profile',true);else{st.i=Math.max(0,st.a.indexOf(null));show('quiz',true)}};
+$('join').onclick=()=>{leaveInvite();if(st.scr==='intro')$('start').click();else show(st.scr,true)};
+$('joinnew').onclick=()=>{leaveInvite();$('redo').click();$('start').click()};
 if(!HAS_DB)$('statnote').hidden=true;
 $('pa').onclick=e=>{const b=e.target.closest('button');if(b){st.age=+b.dataset.k;drawP();save();$('pa').querySelector(`[data-k="${st.age}"]`).focus()}};
 $('pgn').onclick=e=>{const b=e.target.closest('button');if(b){st.gen=+b.dataset.k;drawP();save();$('pgn').querySelector(`[data-k="${st.gen}"]`).focus()}};
@@ -621,8 +713,9 @@ $('next').onclick=next;
 $('mk').onclick=share;
 $('cards').onchange=e=>{st.cards=e.target.checked;if(!st.cards&&st.pend){next()}save()};
 $('redo').onclick=()=>{const k={age:st.age,gen:st.gen,cards:st.cards};st=Object.assign(fresh(),k);$('sst').textContent='';show('intro',true);scrollTo({top:0})};
-$('copy').onclick=async()=>{const r=score();const t=`정치 성향 스펙트럼 테스트 결과: ${NAMES[r.band]} (종합 ${sg(r.tot)})\n`+r.axes.map(([k,v])=>`${AX[k]} ${sg(v)}`).join(' · ');const ta=$('cpt');let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){ta.hidden=false;ta.value=t;ta.select();try{ok=document.execCommand('copy')}catch(e2){}}$('cst').textContent=ok?'복사했습니다':'아래 글을 선택해 복사하세요';if(ok)ta.hidden=true;setTimeout(()=>$('cst').textContent='',2500)};
-addEventListener('keydown',e=>{if(st.scr!=='quiz'||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const k='12345'.indexOf(e.key);if(k>=0){answer(k-2);e.preventDefault()}else if(st.pend&&(e.key==='Enter'||e.key==='ArrowRight')&&!/BUTTON|A/.test(e.target.tagName)){e.preventDefault();next()}else if(e.key==='Backspace'||e.key==='ArrowLeft'){e.preventDefault();$('back').click()}});
+$('copy').onclick=()=>copyShare(shareData());
+$('kshare').onclick=shareKakao;
+addEventListener('keydown',e=>{if(st.scr!=='quiz'||!$('invite').hidden||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const k='12345'.indexOf(e.key);if(k>=0){answer(k-2);e.preventDefault()}else if(st.pend&&(e.key==='Enter'||e.key==='ArrowRight')&&!/BUTTON|A/.test(e.target.tagName)){e.preventDefault();next()}else if(e.key==='Backspace'||e.key==='ArrowLeft'){e.preventDefault();$('back').click()}});
 addEventListener('claude:export',e=>e.detail.setRows('#all',Q.map((q,j)=>({'상황':q[4],'문항':q[5],'축':AX[q[1]],'동의 시':q[2]<0?'좌':'우','급진':q[3]?'예':'','내 답':st.a[j]===null?'':LAB[st.a[j]+2]}))));
 
 /* ---------- shared responses ---------- */
@@ -661,6 +754,9 @@ $('akey').innerHTML=LAB.map((n,k)=>`<span style="--c:${ACOL[k]}">${n}</span>`).j
 function route(){
   const on=location.hash==='#dashboard';
   document.body.classList.toggle('dmode',on);$('dash').hidden=!on;
+  const shared=readInvite();
+  if(shared){showInvite(shared);return}
+  if(!$('invite').hidden)show(st.scr);
   if(!on)return;
   scrollTo({top:0});$('dhd').focus({preventScroll:true});
   if(!window.claude?.use){dmsg('이 화면은 claude.ai에서 열었을 때만 응답을 불러옵니다.');return}
