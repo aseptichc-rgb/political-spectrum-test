@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>정치 성향 스펙트럼 테스트</title>
+<!-- 애드센스: content에 ca-pub-숫자16자리, 아래 .ad 두 곳의 data-slot에 광고 단위 ID가 있어야 켜집니다. 하나라도 비어 있으면 아무것도 불러오지 않습니다. -->
+<meta name="google-adsense-account" content="ca-pub-1790731636542086">
 <link rel="artifact-thumbnail" href="og.png">
 <meta name="description" content="일상 속 36개 상황에 답하면 극좌·중도좌파·중도·중도우파·극우 중 내 위치를 보여줍니다. 세계 실제 사례와 4개 축 분석까지.">
 <meta property="og:type" content="website">
@@ -173,6 +175,11 @@ footer{color:var(--mute);font-size:13px;padding-top:0}
 @media(max-width:520px){.scale button{font-size:12.5px}.scale button i{width:36px;height:44px}.panel{--lw:5.2rem;--vw:2.6rem}.row{gap:10px}.leg{margin-left:calc(var(--lw) + 10px);margin-right:calc(var(--vw) + 10px)}.scaleRef{font-size:11px}.scaleRef span{padding:7px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+.ad{grid-column:1/-1;text-align:center;margin-block:8px}
+.ad>span{display:block;font-size:12px;color:var(--mute);margin-bottom:6px}
+.ad ins{min-height:250px}
+.ad:has(ins[data-ad-status=unfilled]){display:none}
+
 /* profile */
 .top a{color:var(--nink);text-decoration:none;border:1px solid var(--nl);border-radius:999px;padding:6px 14px;font-weight:600}
 .top a:hover{border-color:var(--nink)}
@@ -264,7 +271,7 @@ ul.qs .qx{font-size:15px;line-height:1.45}
 <section id="profile" class="prof" hidden>
 <h2 tabindex="-1" id="ph">먼저 두 가지만 알려주세요</h2>
 <p class="lead">연령대와 성별은 집단별 통계에만 쓰입니다. 이름은 저장하지 않으며, 원하지 않으면 ‘밝히지 않음’을 고르세요.</p>
-<p class="small mute" id="pnote" hidden>테스트를 마치면 결과 구간과 연령대·성별을 인원수로만 더합니다. 문항별 답과 개인별 기록은 저장하지 않습니다.</p>
+<p class="small mute" id="pnote" hidden>테스트를 마치면 결과 구간과 연령대·성별을 인원수로만 더합니다. 문항별 답과 개인별 기록은 저장하지 않습니다. <a href="privacy.html" style="color:inherit">개인정보처리방침</a></p>
 <fieldset><legend id="lgA">연령대</legend><div class="pills" id="pa" role="group" aria-labelledby="lgA"></div></fieldset>
 <fieldset><legend id="lgG">성별</legend><div class="pills" id="pgn" role="group" aria-labelledby="lgG"></div></fieldset>
 <div class="acts"><button class="pri" id="go" disabled>문항 시작</button><button class="ghost" id="pback">← 처음으로</button></div>
@@ -364,6 +371,7 @@ ul.qs .qx{font-size:15px;line-height:1.45}
 <p class="sub">네 축 점수가 가장 비슷한 사상 전통입니다. 정당이나 인물이 아니라 생각의 계보를 말합니다.</p>
 <div id="type"></div>
 </div>
+<aside class="ad" data-slot="" aria-label="광고" hidden></aside>
 <div class="panel">
 <h3>축별 점수</h3>
 <p class="sub">가운데 선이 0, 왼쪽이 좌, 오른쪽이 우입니다.</p>
@@ -395,6 +403,7 @@ ul.qs .qx{font-size:15px;line-height:1.45}
 <button class="ghost" id="mk">이미지 만들기</button>
 <img class="shimg" id="shimg" alt="결과 요약 이미지" hidden>
 </div>
+<aside class="ad" data-slot="" aria-label="광고" hidden></aside>
 </div>
 </div></section>
 
@@ -418,6 +427,7 @@ ul.qs .qx{font-size:15px;line-height:1.45}
 <details><summary>전체 36문항과 방향 보기</summary><ul class="it" id="all"></ul></details>
 </div>
 <p class="small mute" style="margin-top:20px">문항 근거: CHES, Manifesto Project, 세계가치관조사(WVS), 유럽사회조사(ESS). 좌파·우파·방법론 관점의 검토를 거쳤습니다. <span id="statnote">결과가 나오면 연령대·성별과 답이 이름 없이 통계용으로 저장되고, 운영자 대시보드에서 집계됩니다. 다시 하면 이전 응답을 대신합니다.</span></p>
+<p class="small mute"><a href="privacy.html" id="plink" style="color:inherit">개인정보처리방침</a></p>
 </div></section>
 </main>
 
@@ -520,7 +530,26 @@ function show(s,focus){
   for(const k of['intro','profile','quiz','result'])$(k).hidden=k!==s;
   $('detail').hidden=s!=='result';$('method').hidden=s==='quiz'||s==='profile';
   if(s==='profile')drawP();if(s==='quiz'){drawQ();hit('start')}if(s==='result'){drawR();submit();if(st.age!==null&&st.gen!==null)hit('done',{band:score().band,age:st.age,gen:st.gen})}save();
+  if(s==='result')setTimeout(ads);
   if(focus)$({quiz:'qt',result:'vd',intro:'start',profile:'ph'}[s]).focus({preventScroll:true});
+}
+/* 광고는 결과 화면에서만, 페이지를 연 동안 자리마다 한 번만 요청한다.
+   공유 링크의 # 뒤에는 친구의 결과가 있으므로, 주소에 #이 있으면 요청하지 않는다. */
+function ads(){
+  const pub=document.querySelector('meta[name="google-adsense-account"]').content.trim();
+  if(window.claude||!/^ca-pub-\d{16}$/.test(pub)||location.hash||$('detail').hidden)return;
+  for(const box of document.querySelectorAll('.ad[hidden]')){
+    if(!/^\d+$/.test(box.dataset.slot))continue;
+    if(!$('adsjs')){
+      const j=document.createElement('script');
+      j.id='adsjs';j.async=true;j.crossOrigin='anonymous';
+      j.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+pub;
+      document.head.append(j);
+    }
+    box.hidden=false;
+    box.innerHTML=`<span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="${pub}" data-ad-slot="${box.dataset.slot}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+    (window.adsbygoogle=window.adsbygoogle||[]).push({});
+  }
 }
 function drawP(){
   const pill=(arr,cur)=>arr.map((t,k)=>`<button type="button" data-k="${k}" aria-pressed="${cur===k}">${t}</button>`).join('');
@@ -741,6 +770,7 @@ $('start').onclick=()=>show('profile',true);
 $('join').onclick=()=>{leaveInvite();if(st.scr==='intro')$('start').click();else show(st.scr,true)};
 $('joinnew').onclick=()=>{leaveInvite();$('redo').click();$('start').click()};
 if(!HAS_DB){$('pnote').hidden=false;$('statnote').textContent='시작·완료·공유한 사람 수와 결과 구간별·연령대별·성별 인원만 숫자로 집계합니다. 문항별 답과 개인별 기록은 저장하지 않습니다.'}
+if(window.claude)$('plink').hidden=true;
 $('pa').onclick=e=>{const b=e.target.closest('button');if(b){st.age=+b.dataset.k;drawP();save();$('pa').querySelector(`[data-k="${st.age}"]`).focus()}};
 $('pgn').onclick=e=>{const b=e.target.closest('button');if(b){st.gen=+b.dataset.k;drawP();save();$('pgn').querySelector(`[data-k="${st.gen}"]`).focus()}};
 $('go').onclick=()=>{if(st.age===null||st.gen===null)return;st.i=Math.max(0,st.a.indexOf(null));show('quiz',true)};
