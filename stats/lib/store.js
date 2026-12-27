@@ -4,7 +4,7 @@
 import { get, put } from '@vercel/blob';
 import { setTimeout as sleep } from 'node:timers/promises';
 
-const FILE = 'counts.json';
+const FILE = 'counts-v1.json';
 const WRITE_CAP = 1800;
 const WAIT_MS = 1500;
 const DAY = 864e5;
