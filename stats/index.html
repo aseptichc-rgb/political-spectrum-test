@@ -59,7 +59,8 @@ td,th{padding:6px 4px;border-top:1px solid var(--line);text-align:right;font-wei
 <section class="card"><div class="ch"><h2>연령대별 결과</h2></div><div class="key" data-bands></div><div id="age"></div></section>
 <section class="card"><div class="ch"><h2>성별 결과</h2></div><div class="key" data-bands></div><div id="gen"></div></section>
 </div>
-<p class="mute" style="margin-top:18px">시작·완료는 브라우저마다 처음 한 번만 셉니다. 공유는 공유·복사 버튼을 누른 횟수입니다. 날짜는 한국 시간 기준이며, 개인별 기록은 저장하지 않습니다.</p>
+<p class="mute" style="margin-top:18px">시작·완료·공유는 브라우저마다 처음 한 번만 셉니다. 공유는 공유·복사 버튼을 누른 사람입니다. 날짜는 한국 시간 기준이며, 개인별 기록은 저장하지 않습니다.</p>
+<p class="mute" id="cap" style="margin-top:6px"></p>
 </div>
 <div id="tip" hidden></div>
 </main>
@@ -83,11 +84,12 @@ async function load(){
   $('gate').hidden=true;$('re').hidden=false;
   if(!r.ok){$('at').textContent='집계 저장소에 연결하지 못했습니다. 잠시 뒤 새로고침해 주세요.';return}
   D=await r.json();$('body').hidden=false;
-  $('at').textContent=new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})+' 기준 · 1분마다 갱신';draw();
+  $('at').textContent=new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})+' 기준 · 5분마다 갱신';draw();
 }
 function draw(){
   const sum=e=>Object.entries(D).reduce((s,[k,v])=>s+(k.startsWith('day|')&&k.endsWith('|'+e)?v:0),0),s=sum('start'),d=sum('done');
-  $('kpis').innerHTML=[['완료한 사람',f(d),`오늘 ${f(day(kst(0),'done'))}`],['시작한 사람',f(s),`오늘 ${f(day(kst(0),'start'))}`],['완료율',pc(d,s),'시작 대비 완료'],['공유',f(sum('share')),`오늘 ${f(day(kst(0),'share'))}`]].map(([l,v,n])=>`<div class="card"><span class="mute">${l}</span><b>${v}</b><span class="mute">${n}</span></div>`).join('');
+  $('kpis').innerHTML=[['완료한 사람',f(d),`오늘 ${f(day(kst(0),'done'))}`],['시작한 사람',f(s),`오늘 ${f(day(kst(0),'start'))}`],['완료율',pc(d,s),'시작 대비 완료'],['공유한 사람',f(sum('share')),`오늘 ${f(day(kst(0),'share'))}`]].map(([l,v,n])=>`<div class="card"><span class="mute">${l}</span><b>${v}</b><span class="mute">${n}</span></div>`).join('');
+  const w=D.writes30||0;$('cap').textContent=`최근 30일 저장 ${f(w)} / 1,800회`+(w>=1800?' · 무료 한도 보호를 위해 새 집계를 멈췄습니다.':w>=1400?' · 한도에 가까워졌습니다. 다 차면 새 집계가 멈춥니다.':'');$('cap').style.color=w>=1400?'var(--ink)':'';
   days();
   const bn=B.map((_,k)=>D['band|'+k]||0),t=bn.reduce((a,b)=>a+b,0),mx=Math.max(1,...bn);
   $('bands').innerHTML=B.map((n,k)=>`<div class="row"><span>${n}</span><div class="bar">${bn[k]?`<i style="width:${bn[k]/mx*100}%;background:var(--b${k})"></i>`:''}</div><span class="n"><b>${f(bn[k])}명</b> ${pc(bn[k],t)}</span></div>`).join('');
@@ -105,6 +107,6 @@ const tip=e=>{const t=e.target.closest?.('[data-t]'),b=$('tip');if(!t){b.hidden=
 for(const n of['pointerover','focusin','click'])addEventListener(n,tip);addEventListener('scroll',()=>$('tip').hidden=true,{passive:true});
 $('rng').onclick=e=>{const b=e.target.closest('button');if(!b)return;N=+b.dataset.n;for(const x of $('rng').children)x.setAttribute('aria-pressed',x===b);days()};
 $('re').onclick=load;$('gate').querySelector('form').onsubmit=e=>{e.preventDefault();key=$('k').value.trim();mem.set(key);load()};
-load();setInterval(()=>{if(!document.hidden&&key)load()},6e4);
+load();setInterval(()=>{if(!document.hidden&&key)load()},3e5);
 </script>
 </body></html>

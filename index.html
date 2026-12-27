@@ -487,14 +487,12 @@ const STATS=!HAS_DB&&location.hostname==='aseptichc-rgb.github.io'?'https://poli
 const counted={};
 function hit(e,extra){
   if(!STATS)return;
-  const once=e!=='share',k='pqz-'+e;
-  if(once){
-    try{if(localStorage.getItem(k))return}catch(x){}
-    if(counted[e])return;counted[e]=true;
-  }
+  const k='pqz-'+e;
+  try{if(localStorage.getItem(k))return}catch(x){}
+  if(counted[e])return;counted[e]=true;
   fetch(STATS,{method:'POST',body:JSON.stringify({e,...extra}),keepalive:true}).then(r=>{
     if(!r.ok)throw 0;
-    if(once)try{localStorage.setItem(k,'1')}catch(x){}
+    try{localStorage.setItem(k,'1')}catch(x){}
   }).catch(()=>{counted[e]=false});
 }
 const save=()=>{try{localStorage.setItem('pqz1',JSON.stringify(st))}catch(e){}};
@@ -742,7 +740,7 @@ $('all').innerHTML=Q.map((q,j)=>`<li><span class="tag ${q[2]<0?'tl':'tr'}">${j+1
 $('start').onclick=()=>show('profile',true);
 $('join').onclick=()=>{leaveInvite();if(st.scr==='intro')$('start').click();else show(st.scr,true)};
 $('joinnew').onclick=()=>{leaveInvite();$('redo').click();$('start').click()};
-if(!HAS_DB){$('pnote').hidden=false;$('statnote').textContent='시작·완료·공유 횟수와 결과 구간별·연령대별·성별 인원만 숫자로 집계합니다. 문항별 답과 개인별 기록은 저장하지 않습니다.'}
+if(!HAS_DB){$('pnote').hidden=false;$('statnote').textContent='시작·완료·공유한 사람 수와 결과 구간별·연령대별·성별 인원만 숫자로 집계합니다. 문항별 답과 개인별 기록은 저장하지 않습니다.'}
 $('pa').onclick=e=>{const b=e.target.closest('button');if(b){st.age=+b.dataset.k;drawP();save();$('pa').querySelector(`[data-k="${st.age}"]`).focus()}};
 $('pgn').onclick=e=>{const b=e.target.closest('button');if(b){st.gen=+b.dataset.k;drawP();save();$('pgn').querySelector(`[data-k="${st.gen}"]`).focus()}};
 $('go').onclick=()=>{if(st.age===null||st.gen===null)return;st.i=Math.max(0,st.a.indexOf(null));show('quiz',true)};
