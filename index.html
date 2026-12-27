@@ -323,7 +323,7 @@ ul.qs .qx{font-size:15px;line-height:1.45}
 
 <section id="profile" class="prof" hidden>
 <h2 tabindex="-1" id="ph">먼저 두 가지만 알려주세요</h2>
-<p class="lead">연령대와 성별은 집단별 통계에만 쓰입니다. 이름은 저장하지 않으며, 원하지 않으면 ‘밝히지 않음’을 고르세요.</p>
+<p class="lead">연령대와 성별은 집단별 통계에만 쓰입니다. 이름은 저장하지 않으며, 연령대는 ‘밝히지 않음’을 고를 수 있습니다.</p>
 <p class="small mute" id="pnote" hidden>테스트를 마치면 좌우 판정 구간과 연령대·성별을 인원수로만 더합니다. 문항별 답과 개인별 기록은 저장하지 않습니다. <a href="privacy.html" style="color:inherit">개인정보처리방침</a></p>
 <fieldset><legend id="lgA">연령대</legend><div class="pills" id="pa" role="group" aria-labelledby="lgA"></div></fieldset>
 <fieldset><legend id="lgG">성별</legend><div class="pills" id="pgn" role="group" aria-labelledby="lgG"></div></fieldset>
@@ -554,7 +554,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
 const AGES=['10대','20대','30대','40대','50대','60대 이상','밝히지 않음'];
-const GENS=['남성','여성','기타','밝히지 않음'];
+const GENS=['남성','여성','기타','밝히지 않음'],GPICK=2; // 고를 수 있는 것은 앞의 둘. 뒤의 둘은 예전 응답을 대시보드에 표시할 때만 쓴다.
 /* 빠른 테스트 12문항: 축마다 3개, 좌우 6개씩, 급진 문항 제외. 정밀 분석은 나머지 24문항을 이어서 묻는다. */
 const QK=['e2','s8','g2','i5','e8','s1','g5','i1','e10','s3','g1','i4'].map(id=>Q.findIndex(q=>q[0]===id));
 const ALL=[...QK,...Q.map((_,j)=>j).filter(j=>!QK.includes(j))];
@@ -635,7 +635,7 @@ function ads(){
 }
 function drawP(){
   const pill=(arr,cur)=>arr.map((t,k)=>`<button type="button" data-k="${k}" aria-pressed="${cur===k}">${t}</button>`).join('');
-  $('pa').innerHTML=pill(AGES,st.age);$('pgn').innerHTML=pill(GENS,st.gen);
+  $('pa').innerHTML=pill(AGES,st.age);$('pgn').innerHTML=pill(GENS.slice(0,GPICK),st.gen);
   $('go').disabled=st.age===null||st.gen===null;
 }
 function drawQ(){
@@ -1094,7 +1094,7 @@ const boot=d=>{if(!d||!Array.isArray(d.a)){try{d=JSON.parse(localStorage.getItem
   // 예전 저장본(mode 없음)은 36문항 순서로 답하던 것이므로 정밀 분석으로 이어 간다.
   if(!['quick','full'].includes(d.mode)){d.mode=d.a.some(x=>x!==null)?'full':'quick';d.cards=false}
   d=Object.assign(fresh(),d);d.friend=d.friend&&okI(d.friend.band,5)&&Array.isArray(d.friend.axes)&&d.friend.axes.length===4?d.friend:null;
-  if(!['intro','profile','quiz','result'].includes(d.scr))d.scr='intro';if(d.scr==='result'&&QK.some(j=>d.a[j]===null))d.scr='quiz';d.age=okI(d.age,AGES.length)?d.age:null;d.gen=okI(d.gen,GENS.length)?d.gen:null;if(d.scr==='quiz'&&(d.age===null||d.gen===null))d.scr='profile';d.sent=typeof d.sent==='string'?d.sent:'';d.pend=false;st=d;if(st.scr==='quiz')st.i=firstOpen()}show(st.scr);route()};
+  if(!['intro','profile','quiz','result'].includes(d.scr))d.scr='intro';if(d.scr==='result'&&QK.some(j=>d.a[j]===null))d.scr='quiz';d.age=okI(d.age,AGES.length)?d.age:null;d.gen=okI(d.gen,GPICK)?d.gen:null;if(d.scr==='quiz'&&(d.age===null||d.gen===null))d.scr='profile';d.sent=typeof d.sent==='string'?d.sent:'';d.pend=false;st=d;if(st.scr==='quiz')st.i=firstOpen()}show(st.scr);route()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
 </script>
