@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>우리, 정치 얘기해도 될까? · 정치 성향 궁합 테스트</title>
+<title>나는 좌우 어디쯤일까? · 정치 성향 테스트</title>
 <!-- 애드센스: content에 ca-pub-숫자16자리, 아래 .ad 두 곳의 data-slot에 광고 단위 ID가 있어야 켜집니다. 하나라도 비어 있으면 아무것도 불러오지 않습니다. -->
 <meta name="google-adsense-account" content="ca-pub-1790731636542086">
 <link rel="artifact-thumbnail" href="og.png">
-<meta name="description" content="1분, 12문항으로 내 정치 성향과 친구와의 궁합을 확인해 보세요.">
+<meta name="description" content="1분, 12문항으로 내 정치 성향이 좌우 어디쯤인지 확인해 보세요.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="정치 성향 궁합 테스트">
-<meta property="og:title" content="우리, 정치 얘기해도 될까?">
-<meta property="og:description" content="1분, 12문항으로 내 정치 성향과 친구와의 궁합을 확인해 보세요.">
+<meta property="og:site_name" content="정치 성향 테스트">
+<meta property="og:title" content="나는 좌우 어디쯤일까?">
+<meta property="og:description" content="1분, 12문항으로 내 정치 성향이 좌우 어디쯤인지 확인해 보세요.">
 <meta property="og:url" content="https://aseptichc-rgb.github.io/political-spectrum-test/">
 <meta property="og:image" content="https://aseptichc-rgb.github.io/political-spectrum-test/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="좌우 다섯 구간 계기판과 '우리, 정치 얘기해도 될까?' 문구">
+<meta property="og:image:alt" content="좌우 다섯 구간 계기판과 '나는 좌우 어디쯤일까?' 문구">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="우리, 정치 얘기해도 될까?">
-<meta name="twitter:description" content="1분, 12문항으로 내 정치 성향과 친구와의 궁합을 확인해 보세요.">
+<meta name="twitter:title" content="나는 좌우 어디쯤일까?">
+<meta name="twitter:description" content="1분, 12문항으로 내 정치 성향이 좌우 어디쯤인지 확인해 보세요.">
 <meta name="twitter:image" content="https://aseptichc-rgb.github.io/political-spectrum-test/og.png">
-<meta name="claude:search" content="일상 속 12개 상황에 1분 동안 답하면 내 정치 성향과 친구와의 정치 궁합을 보여주는 테스트입니다. 24문항을 더 답하면 극좌부터 극우까지 다섯 구간 판정과 사상 유형, 급진 문항 분석을 볼 수 있고, 결과를 이미지와 링크로 공유할 수 있습니다.">
+<meta name="claude:search" content="일상 속 12개 상황에 1분 동안 답하면 내 정치 성향이 좌우 어디쯤인지 보여주는 테스트입니다. 24문항을 더 답하면 극좌부터 극우까지 다섯 구간 판정과 사상 유형, 급진 문항 분석을 볼 수 있고, 결과를 이미지와 링크로 공유할 수 있습니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{color-scheme:light dark;
@@ -122,7 +122,6 @@ kbd{font:inherit;font-size:12px;border:1px solid var(--nl);border-radius:5px;pad
 .res{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
 @media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}.res .dial{max-width:440px;margin:0 auto;width:100%;order:-1}}
 .eyebrow{font-size:15px;color:var(--nmute);margin:0 0 4px}
-.verdict{font-size:clamp(52px,9vw,88px);line-height:1;font-weight:800;letter-spacing:-.05em;margin:0 0 18px}
 .res .lead{margin-bottom:22px}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
 .acts .ghost{border-color:var(--nl);color:var(--nink)}
@@ -150,29 +149,16 @@ html:has(.sheet[open]){overflow:hidden}
 .sheet #cst{margin:10px 0 0;min-height:1.65em;text-align:center;color:var(--nink)}
 #cpt{width:100%;margin-top:12px;font:inherit;font-size:14px;border-radius:10px;padding:10px;background:var(--night);color:var(--nink);border:1px solid var(--nl)}
 @media(max-width:520px){.sheet{width:100%;margin:auto 0 0;border-width:1px 0 0;border-radius:24px 24px 0 0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
-.invite-axes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;margin:20px 0 26px;padding-block:16px;border-block:1px solid var(--nl)}
-.invite-axes span{display:flex;justify-content:space-between;gap:8px;color:#c9cfd4;font-size:15px}
-.invite-axes b{color:var(--nink);font-variant-numeric:tabular-nums}
-
-/* characters and match */
+/* final result */
+.final{max-width:640px;margin:0 auto;text-align:center}
+.final .cname{font-size:clamp(68px,17vw,120px);line-height:1.05;font-weight:800;letter-spacing:-.05em;margin:0 0 20px}
+.final .dial{max-width:420px;margin:0 auto 20px}
+.final .lead{margin:0 auto 26px}
+.final .acts{justify-content:center}
 .res .cname{font-size:clamp(38px,6vw,64px);line-height:1.08;font-weight:800;letter-spacing:-.045em;margin:0 0 14px}
 .code{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
 .code li{border:1px solid var(--nl);border-radius:999px;padding:3px 12px;font-size:14px;color:#c9cfd4}
 .code b{color:var(--nink);margin-right:5px}
-.match{grid-column:1/-1;order:-2;background:var(--night2);border:1px solid var(--nl);border-radius:24px;padding:clamp(20px,3.5vw,38px)}
-.mtop{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(8px,2.5vw,32px);text-align:center;max-width:640px;margin:0 auto 18px}
-.pair b{display:block;line-height:1.25;font-size:clamp(21px,4vw,34px);font-weight:800;letter-spacing:-.03em}
-.pair span{font-size:13px;color:var(--nmute)}
-.pct{font-size:clamp(50px,10vw,92px);font-weight:800;letter-spacing:-.06em;line-height:1;font-variant-numeric:tabular-nums}
-.pct small{font-size:.5em;letter-spacing:0}
-.match h2{text-align:center;font-size:clamp(22px,3vw,30px);text-wrap:balance;margin-bottom:22px}
-.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;max-width:760px;margin:0 auto}
-@media(max-width:620px){.topics{grid-template-columns:minmax(0,1fr)}}
-.topics div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--nl);font-size:15.5px}
-.topics span{color:#c9cfd4}
-.tip{max-width:760px;margin:18px auto 0;padding-top:16px;border-top:1px solid var(--nl);color:#c9cfd4}
-.tip b{color:var(--nink)}
-.match .acts{justify-content:center;margin-top:22px}
 .more{display:flex;justify-content:space-between;align-items:center;gap:18px 32px;flex-wrap:wrap}
 .more p{margin:0;max-width:38em}.more h3{font-size:21px;margin-bottom:6px}
 .more .pri{background:var(--ink);color:var(--bg)}
@@ -221,6 +207,12 @@ details{margin-top:clamp(20px,3vw,28px);border-top:1px solid var(--line)}
 summary{cursor:pointer;font-weight:700;min-height:56px;display:flex;align-items:center;list-style:none;justify-content:space-between}
 summary::after{content:"+";font-size:22px;font-weight:400;color:var(--mute)}
 details[open] summary::after{content:"−"}
+.purpose p{max-width:68ch;margin:0 0 12px;line-height:1.75}
+.purpose p:last-child{margin-bottom:0;font-size:14px}
+.deep{grid-column:1/-1;margin:0;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.deep>summary{padding:6px clamp(20px,3.5vw,34px);font-size:17px}
+.deep>.grid{padding:0 clamp(12px,2vw,20px) clamp(12px,2vw,20px)}
+.deep .panel{background:var(--bg)}
 .en{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 #detail:not([hidden])+#method{padding-top:0}
 footer{color:var(--mute);font-size:13px;padding-top:0}
@@ -292,13 +284,13 @@ ul.qs .qx{font-size:15px;line-height:1.45}
 
 <div class="hero band">
 <div class="wrap" style="width:100%;flex:1;display:flex;flex-direction:column">
-<div class="top"><b>정치 성향 궁합 테스트</b><span class="r"><span id="tinfo">12문항 · 약 1분</span><a href="#dashboard" id="dlink" hidden>대시보드</a></span></div>
+<div class="top"><b>정치 성향 테스트</b><span class="r"><span id="tinfo">12문항 · 약 1분</span><a href="#dashboard" id="dlink" hidden>대시보드</a></span></div>
 <div class="stage">
 
 <section id="intro" class="intro">
 <div>
-<h1>우리, 정치 얘기해도 될까?</h1>
-<p class="lead">일상 속 12개 상황에 답하면 내 정치 성향이 어디쯤인지 나옵니다. 친구에게 보내면 둘의 궁합과, 꺼내도 되는 얘기와 피해야 할 얘기까지 알려줍니다.</p>
+<h1>나는 좌우 어디쯤일까?</h1>
+<p class="lead">일상 속 12개 상황에 답하면 내 정치 성향이 어디쯤인지 나옵니다. 24문항을 더 답하면 극좌·극우까지 판정합니다.</p>
 <div class="facts">
 <div><b>12문항</b><span>약 1분</span></div>
 <div><b>6 : 6</b><span>좌·우 방향 문항 수 동일</span></div>
@@ -310,7 +302,6 @@ ul.qs .qx{font-size:15px;line-height:1.45}
 </section>
 
 <section id="invite" class="res" hidden>
-<div class="match" id="imatch" hidden></div>
 <div>
 <p class="eyebrow">친구의 정치 성향</p>
 <h1 class="cname" id="ivd" tabindex="-1"></h1>
@@ -323,7 +314,7 @@ ul.qs .qx{font-size:15px;line-height:1.45}
 
 <section id="profile" class="prof" hidden>
 <h2 tabindex="-1" id="ph">먼저 두 가지만 알려주세요</h2>
-<p class="lead">연령대와 성별은 집단별 통계에만 쓰입니다. 이름은 저장하지 않으며, 원하지 않으면 ‘밝히지 않음’을 고르세요.</p>
+<p class="lead">연령대와 성별은 집단별 통계에만 쓰입니다. 이름은 저장하지 않으며, 연령대는 ‘밝히지 않음’을 고를 수 있습니다.</p>
 <p class="small mute" id="pnote" hidden>테스트를 마치면 좌우 판정 구간과 연령대·성별을 인원수로만 더합니다. 문항별 답과 개인별 기록은 저장하지 않습니다. <a href="privacy.html" style="color:inherit">개인정보처리방침</a></p>
 <fieldset><legend id="lgA">연령대</legend><div class="pills" id="pa" role="group" aria-labelledby="lgA"></div></fieldset>
 <fieldset><legend id="lgG">성별</legend><div class="pills" id="pgn" role="group" aria-labelledby="lgG"></div></fieldset>
@@ -349,18 +340,14 @@ ul.qs .qx{font-size:15px;line-height:1.45}
 <div class="qnav"><button class="ghost" id="back">← 이전</button><label class="tog" id="tog"><input type="checkbox" id="cards">답한 뒤 세계 사례 보기</label><span class="mute small">키보드 <kbd>1</kbd>–<kbd>5</kbd> · <kbd>Enter</kbd> 다음</span><button class="ghost" id="later" hidden>나중에 하기</button></div>
 </section>
 
-<section id="result" class="res" hidden>
-<div class="match" id="match" hidden></div>
-<div>
+<section id="result" class="final" hidden>
 <p class="eyebrow">나의 정치 성향</p>
 <h1 class="cname" id="vd" tabindex="-1"></h1>
+<div class="dial" id="dial1"></div>
 <p class="typeline" id="tline"></p>
-<ul class="code" id="code"></ul>
 <p class="lead" id="vdesc"></p>
 <div class="acts"><button class="pri" id="share">결과 공유하기</button><button class="link" id="redo">다시 하기</button></div>
 <p id="sst" role="status" aria-live="polite"></p>
-</div>
-<div class="dial" id="dial1"></div>
 </section>
 
 </div></div></div>
@@ -418,6 +405,12 @@ ul.qs .qx{font-size:15px;line-height:1.45}
 <section class="band" id="detail" hidden><div class="wrap">
 <div class="notes" id="notes"></div>
 <div class="grid">
+<div class="panel full purpose">
+<h3>이 결과를 이렇게 봐 주세요</h3>
+<p>이 테스트는 정치적인 좌우를 따지기보다, 내가 어떤 가치를 중요하게 여기는지 알아보려고 만들었습니다. 나와 다르게 생각한 사례에는 어떤 것이 있는지도 함께 생각해 보세요.<span id="casehint"> 사례는 아래 ‘내 답변 자세히 보기’에 있습니다.</span></p>
+<p>서로의 생각을 이해하는 데 이 설문이 보탬이 되어, 조금 더 바람직한 사회가 만들어지길 기원합니다.</p>
+<p class="mute">이 테스트는 특정 정당이나 정치 집단과 아무런 이해관계가 없습니다.</p>
+</div>
 <div class="panel full more" id="more">
 <div><h3 id="moreh">진짜 내 위치는 24문항 뒤에 나옵니다</h3><p class="mute">급진적인 주장까지 물어본 뒤 극좌·중도좌파·중도·중도우파·극우 판정과 더 정확한 점수를 보여줍니다. 약 3분 걸립니다.</p></div>
 <button class="pri" id="full">정밀 분석 하기</button>
@@ -433,6 +426,8 @@ ul.qs .qx{font-size:15px;line-height:1.45}
 <div id="type"></div>
 </div>
 <aside class="ad" data-slot="1404906262" aria-label="광고" hidden></aside>
+<details class="deep" id="deep"><summary>내 답변 자세히 보기</summary>
+<div class="grid">
 <div class="panel full" id="wpanel">
 <h3>내가 분명하게 답한 문제, 세계에서는</h3>
 <p class="sub">같은 쟁점에서 서로 다른 길을 택한 실제 사례입니다.</p>
@@ -459,6 +454,8 @@ ul.qs .qx{font-size:15px;line-height:1.45}
 </div>
 <aside class="ad" data-slot="1981968257" aria-label="광고" hidden></aside>
 </div>
+</details>
+</div>
 </div></section>
 
 <section class="band" id="method"><div class="wrap">
@@ -473,7 +470,6 @@ ul.qs .qx{font-size:15px;line-height:1.45}
 <div class="steps">
 <div><b>답을 숫자로</b>매우 반대 −2부터 매우 동의 +2까지. 동의할수록 좌파 쪽인 문항은 부호를 뒤집습니다.</div>
 <div><b>빠른 테스트</b>축마다 3문항, 좌우 6개씩 12문항입니다. 축 점수는 좌 문항 평균과 우 문항 평균을 같은 비중으로 합칩니다. 문항이 적어 경계에 있으면 정밀 분석에서 판정이 바뀔 수 있고, 극좌·극우는 판정하지 않습니다.</div>
-<div><b>궁합</b>네 축의 점수 차이를 평균 낸 뒤 0.7을 곱해 100에서 뺍니다. 점수가 똑같으면 100%, 차이가 매우 크면 0%입니다. 생각이 비슷한 정도일 뿐 좋은 사이인지를 재지는 않습니다.</div>
 <div><b>정밀 분석의 종합 점수</b>36문항 평균을 −100~+100으로 환산합니다. 모두 ‘중립’이면 0, 무조건 ‘동의’만 눌러도 좌우 문항이 18개씩이라 0입니다.</div>
 <div><b>극단은 한 번 더 확인</b>점수가 ±50을 넘고 그 방향 급진 문항(6개) 평균이 +0.5 이상일 때만 극좌·극우입니다. 급진 문항에 강하게 동의(+1 이상)하면 ±35부터 극단으로 봅니다.</div>
 <div><b>시나리오와 사례 카드</b>문항은 있을 법한 가상 장면으로 바꿨지만 각 문항의 좌우 방향과 강도는 그대로입니다. 정밀 분석에서 카드를 켜거나 결과 화면을 보면 같은 쟁점에서 문장처럼 한 곳과 반대로 한 곳의 실제 사례를 하나씩 출처와 함께 보여줍니다. 사례는 웹 검색으로 사실 확인을 거쳤고, 평가 없이 제도만 적었습니다. 사례가 뒤 문항 답에 영향을 줄까 걱정되면 카드를 끌 수 있습니다.</div>
@@ -554,7 +550,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
 const AGES=['10대','20대','30대','40대','50대','60대 이상','밝히지 않음'];
-const GENS=['남성','여성','기타','밝히지 않음'];
+const GENS=['남성','여성','기타','밝히지 않음'],GPICK=2; // 고를 수 있는 것은 앞의 둘. 뒤의 둘은 예전 응답을 대시보드에 표시할 때만 쓴다.
 /* 빠른 테스트 12문항: 축마다 3개, 좌우 6개씩, 급진 문항 제외. 정밀 분석은 나머지 24문항을 이어서 묻는다. */
 const QK=['e2','s8','g2','i5','e8','s1','g5','i1','e10','s3','g1','i4'].map(id=>Q.findIndex(q=>q[0]===id));
 const ALL=[...QK,...Q.map((_,j)=>j).filter(j=>!QK.includes(j))];
@@ -562,7 +558,7 @@ const ord=()=>st.mode==='full'?ALL:QK;
 const quickDone=()=>QK.every(j=>st.a[j]!==null),fullDone=()=>!st.a.includes(null);
 const firstOpen=()=>Math.max(0,ord().findIndex(j=>st.a[j]===null));
 /* id는 공유 링크가 내 것인지 구별하는 데만 쓴다. via는 친구 링크로 시작했는지를 집계에 더하기 위한 표시다. */
-const fresh=()=>({scr:'intro',mode:'quick',i:0,a:Array(Q.length).fill(null),age:null,gen:null,sent:'',cards:false,friend:null,via:false,id:Math.random().toString(36).slice(2,8).padEnd(6,'0')});
+const fresh=()=>({scr:'intro',mode:'quick',i:0,a:Array(Q.length).fill(null),age:null,gen:null,sent:'',cards:false,via:false,id:Math.random().toString(36).slice(2,8).padEnd(6,'0')});
 let st=fresh();
 const HAS_DB=!!window.claude?.use;
 
@@ -613,7 +609,7 @@ function show(s,focus){
   }
   save();
   if(s==='result')setTimeout(ads);
-  if(focus)$({quiz:'qt',result:st.friend?'mh':'vd',intro:'start',profile:'ph'}[s]).focus({preventScroll:true});
+  if(focus)$({quiz:'qt',result:'vd',intro:'start',profile:'ph'}[s]).focus({preventScroll:true});
 }
 /* 광고는 결과 화면에서만, 페이지를 연 동안 자리마다 한 번만 요청한다.
    공유 링크의 # 뒤에는 친구의 결과가 있으므로, 주소에 #이 있으면 요청하지 않는다. */
@@ -621,7 +617,7 @@ function ads(){
   const pub=document.querySelector('meta[name="google-adsense-account"]').content.trim();
   if(window.claude||!/^ca-pub-\d{16}$/.test(pub)||location.hash||$('detail').hidden)return;
   for(const box of document.querySelectorAll('.ad[hidden]')){
-    if(!/^\d+$/.test(box.dataset.slot))continue;
+    if(!/^\d+$/.test(box.dataset.slot)||box.closest('details:not([open])'))continue;
     if(!$('adsjs')){
       const j=document.createElement('script');
       j.id='adsjs';j.async=true;j.crossOrigin='anonymous';
@@ -635,7 +631,7 @@ function ads(){
 }
 function drawP(){
   const pill=(arr,cur)=>arr.map((t,k)=>`<button type="button" data-k="${k}" aria-pressed="${cur===k}">${t}</button>`).join('');
-  $('pa').innerHTML=pill(AGES,st.age);$('pgn').innerHTML=pill(GENS,st.gen);
+  $('pa').innerHTML=pill(AGES,st.age);$('pgn').innerHTML=pill(GENS.slice(0,GPICK),st.gen);
   $('go').disabled=st.age===null||st.gen===null;
 }
 function drawQ(){
@@ -696,48 +692,28 @@ function score(A=st.a){
 }
 const vec=r=>({band:r.band,tot:r.tot,axes:r.axes.map(([,v])=>v)});
 
-/* ---------- 궁합 ---------- */
 const AK=Object.keys(AX);
-const TOPIC={e:'돈과 세금',s:'문화와 가치관',g:'법과 질서',i:'나라 밖 일'};
-const ASK={e:'세금을 더 내고 복지를 늘린다면 어디까지 괜찮아?',s:'꼭 지켰으면 하는 전통이 있어?',g:'규칙은 엄격한 게 나아, 유연한 게 나아?',i:'다른 나라 일에 어디까지 나서야 할까?'};
-const TIER=[[85,'정치 얘기로 밤도 새울 사이'],[70,'명절에도 평화로운 사이'],[50,'잘 통하다 가끔 뜨거워지는 사이'],[30,'밥 먹을 땐 다른 얘기가 나은 사이'],[0,'이렇게 다른데 친구라서 대단한 사이']];
-const verdict=d=>d<=25?'천생연분':d<=55?'말이 통함':d<=95?'토론 각오':'밥상에선 금지';
-function match(a,b){
-  const d=a.axes.map((v,i)=>Math.abs(v-b.axes[i])),p=Math.max(0,Math.round(100-d.reduce((s,x)=>s+x,0)/4*.7));
-  return{p,d,t:TIER.find(([m])=>p>=m)[1],best:AK[d.indexOf(Math.min(...d))],worst:AK[d.indexOf(Math.max(...d))],gap:Math.max(...d)};
-}
-/* la·lb는 각 결과 위에 붙는 호칭 */
-function matchHTML(a,b,la,lb,hid){
-  const m=match(a,b),who=(x,l)=>`<div class="pair"><span>${l}</span><b style="color:${BCOL[x.band]}">${NAMES[x.band]}</b></div>`;
-  return `<div class="mtop">${who(a,la)}<div class="pct">${m.p}<small>%</small></div>${who(b,lb)}</div>
-<h2 id="${hid}" tabindex="-1">${m.t}</h2>
-<div class="topics">${AK.map((k,i)=>`<div><span>${TOPIC[k]}</span><b>${verdict(m.d[i])}</b></div>`).join('')}</div>
-<p class="tip"><b>${TOPIC[m.best]}</b>부터 꺼내 보세요. “${ASK[m.best]}”${m.gap>55?`<br><b>${TOPIC[m.worst]}</b> 얘기는 배부를 때 하는 편이 안전합니다.`:'<br>크게 부딪힐 주제가 없습니다. 아무 얘기나 꺼내도 괜찮습니다.'}</p>`;
-}
 const side=(v,i)=>v===0?'정확히 가운데':`${PO[AK[i]][v<0?0:1]} ${50+Math.round(Math.abs(v)/2)}%`;
 const chips=x=>x.axes.map((v,i)=>`<li><b>${AX[AK[i]]}</b>${side(v,i)}</li>`).join('');
 function drawR(){
-  const r=score(),d=$('dial1'),me=vec(r);
-  $('match').hidden=!st.friend;
-  $('match').innerHTML=st.friend?matchHTML(me,st.friend,'나','친구','mh')+'<div class="acts"><button class="pri" id="mshare">궁합 결과 공유하기</button></div>':'';
+  const r=score(),d=$('dial1');
   $('vd').textContent=NAMES[r.band];$('vd').style.color=BCOL[r.band];
-  $('tline').innerHTML=`가장 가까운 사상 유형 <b>${esc(matchType(r)[0].x.n)}</b>`;$('code').innerHTML=chips(me);
-  $('share').textContent=st.friend?'내 결과만 공유하기':'결과 공유하기';$('share').className=st.friend?'ghost':'pri';
+  $('tline').innerHTML=`가장 가까운 사상 유형 <b>${esc(matchType(r)[0].x.n)}</b>`;
   $('more').hidden=r.full;
   const left=ALL.filter(j=>st.a[j]===null).length;
   $('moreh').textContent=left<24?`정밀 분석까지 ${left}문항 남았습니다`:'진짜 내 위치는 24문항 뒤에 나옵니다';
   $('full').textContent=left<24?'이어서 하기':'정밀 분석 하기';
-  $('vdesc').textContent=r.full||r.band===2?DESC[r.band]:`대체로 ${r.band===1?'왼쪽':'오른쪽'}에 가깝습니다.`;
-  if(!r.full)$('vdesc').textContent+=' 12문항 기준이며, 극좌·극우는 정밀 분석에서만 판정합니다.';
+  $('vdesc').textContent=r.full?DESC[r.band]:['','대체로 왼쪽에 가깝습니다.','좌우 어느 쪽에도 뚜렷하게 기울지 않았습니다.','대체로 오른쪽에 가깝습니다.'][r.band];
   $('radp').hidden=!r.full;
   const ws=(r.full?ALL:QK).filter(j=>EX[Q[j][0]]&&Math.abs(st.a[j]??0)>=1).sort((a,b)=>Math.abs(st.a[b])-Math.abs(st.a[a])).slice(0,3);
-  $('wpanel').hidden=!ws.length;
+  $('wpanel').hidden=$('casehint').hidden=!ws.length;
   $('wlist').innerHTML=ws.map(j=>{const ex=EX[Q[j][0]],mine=r.c[j]<0?0:1;return `<div><p class="wq">${esc(Q[j][5])} <span class="mute small">내 답: ${LAB[st.a[j]+2]}</span></p><div class="wg">${[[ex[mine],'내 답과 가까운 곳','var(--ink)'],[ex[1-mine],'반대로 한 곳','transparent']].map(([x,l,c])=>`<div class="wx" style="--c:${c}"><span class="k">${l}</span>${esc(x[0])}${x[2]?`<br><a href="${esc(x[2])}" target="_blank" rel="noopener">${esc(x[1])}</a>`:''}</div>`).join('')}</div></div>`}).join('');
   dial(d,sg(r.tot),'종합 점수',`종합 점수 ${sg(r.tot)}, 판정 ${NAMES[r.band]}`);
   requestAnimationFrame(()=>requestAnimationFrame(()=>setNeedle(d,r.tot)));
   const notes=[],ax=Object.fromEntries(r.axes);
   if(r.full&&r.tot<=-50&&r.band===1)notes.push('종합 점수는 극좌 구간이지만, 급진 좌파 문항에는 동의하지 않아 ‘강한 중도좌파’로 판정했습니다.');
   if(r.full&&r.tot>=50&&r.band===3)notes.push('종합 점수는 극우 구간이지만, 급진 우파 문항에는 동의하지 않아 ‘강한 중도우파’로 판정했습니다.');
+  if(!r.full&&Math.abs(r.tot)>=50)notes.push(`종합 점수는 ${r.tot<0?'극좌':'극우'} 구간이지만, 극좌·극우는 급진 문항이 있는 정밀 분석에서만 판정합니다.`);
   if(r.band===0&&r.tot>-50)notes.push('종합 점수는 중도좌파 구간이지만, 급진 좌파 문항에 강하게 동의해 ‘극좌’로 판정했습니다.');
   if(r.band===4&&r.tot<50)notes.push('종합 점수는 중도우파 구간이지만, 급진 우파 문항에 강하게 동의해 ‘극우’로 판정했습니다.');
   if(Math.abs(ax.e-ax.s)>=45&&ax.e*ax.s<0)notes.push(`경제(${sg(ax.e)})와 사회·문화(${sg(ax.s)})가 서로 반대 방향입니다. 좌우 한 줄보다 네 가지 기준을 함께 보는 편이 정확합니다.`);
@@ -760,16 +736,15 @@ function matchType(r){
   return ok.map(x=>({x,d:Math.hypot(ax.e-x.c[0],ax.s-x.c[1],ax.g-x.c[2],ax.i-x.c[3])})).sort((a,b)=>a.d-b.d);
 }
 
-/* 링크 형식: #result=2.구간.종합.경제.사회.통치.국제.id[~같은 형식의 상대]. # 뒤는 서버로 전송되지 않는다. */
+/* 링크 형식: #result=2.구간.종합.경제.사회.통치.국제.id. # 뒤는 서버로 전송되지 않는다. */
 const pack=x=>[2,x.band,x.tot,...x.axes,x.id].join('.');
-function shareData(pair=false){
-  const me={...vec(score()),id:st.id},f=pair&&st.friend;
+function shareData(){
+  const me={...vec(score()),id:st.id};
   const url=new URL(document.querySelector('meta[property="og:url"]').content);
   // 카카오톡 미리보기는 # 뒤를 읽지 못하므로, 구간별 미리보기 이미지가 있는 페이지를 거쳐 온다.
   url.pathname+=`r/${me.band}/`;
-  url.hash='result='+pack(me)+(f?'~'+pack(f):'');
-  if(f){const m=match(me,f);return{title:'정치 성향 궁합 테스트',text:`우리 정치 궁합 ${m.p}%\n${m.t}\n\n나는 ${NAMES[me.band]}, 너는 ${NAMES[f.band]}. 자세한 건 눌러서 봐`,url:url.href}}
-  return{title:'정치 성향 궁합 테스트',text:`내 정치 성향은 ‘${NAMES[me.band]}’\n\n우리 정치 궁합은 몇 %일까? 1분이면 나와`,url:url.href};
+  url.hash='result='+pack(me);
+  return{title:'정치 성향 테스트',text:`내 정치 성향은 ‘${NAMES[me.band]}’\n\n너는 어디쯤일까? 1분이면 나와`,url:url.href};
 }
 
 /* 카카오톡 공유 버튼은 Kakao Developers의 JavaScript 키를 넣으면 나타난다(README의 ‘카카오톡 공유 켜기’). */
@@ -792,17 +767,16 @@ function loadKakao(){
 /* 공유 창. 이미지는 열 때 미리 만들어 둔다. 누른 뒤에 만들면 휴대폰이 공유 창을 막을 수 있다. */
 const BLANK='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E';
 let sh={};
-function openShare(pair=false){
-  const me=sh={pair,data:shareData(pair),file:null};
-  $('sht').textContent=pair?'궁합 결과 공유하기':'결과 공유하기';
+function openShare(){
+  const me=sh={data:shareData(),file:null};
   $('cst').textContent='';$('cpt').hidden=true;$('stip').hidden=true;
   $('shimg').hidden=false;$('shimg').src=BLANK;$('shimg').alt='';
   drawShare();$('sheet').showModal();$('sheet').scrollTop=0;
   loadKakao().then(ok=>{if(ok&&sh===me)drawShare()});
-  drawCard(pair).then(async c=>{
+  drawCard().then(async c=>{
     const b=await new Promise(ok=>c.toBlob(ok,'image/png'));
     if(sh!==me)return;
-    $('shimg').src=c.toDataURL('image/png');$('shimg').alt=pair?'공유할 궁합 결과 이미지':'공유할 결과 이미지';
+    $('shimg').src=c.toDataURL('image/png');$('shimg').alt='공유할 결과 이미지';
     me.file=b&&new File([b],'political-result.png',{type:'image/png'});me.failed=!b;
     drawShare();
   }).catch(()=>{if(sh===me){me.failed=true;$('shimg').hidden=true;drawShare()}});
@@ -842,7 +816,7 @@ function sendKakao(){
   const d=sh.data,link={mobileWebUrl:d.url,webUrl:d.url},[title,...rest]=d.text.split('\n').filter(Boolean),u=new URL(d.url);
   Kakao.Share.sendDefault({objectType:'feed',
     content:{title,description:rest.join('\n'),imageUrl:u.origin+u.pathname+'og.png',imageWidth:1200,imageHeight:630,link},
-    buttons:[{title:sh.pair?'궁합 보기':'나도 해보기',link}]});
+    buttons:[{title:'나도 해보기',link}]});
 }
 async function shareBy(k){
   hit('share');say('');$('cpt').hidden=true;
@@ -871,28 +845,24 @@ function unpack(s){
 }
 function readInvite(){
   if(!location.hash.startsWith('#result='))return null;
-  const [a,b]=location.hash.slice(8).split('~').map(unpack);
-  return a?{...a,pair:b||null}:null;
+  // ~ 뒤는 예전 궁합 링크의 상대 결과라 쓰지 않는다.
+  return unpack(location.hash.slice(8).split('~')[0]);
 }
 
 function showInvite(r){
   for(const k of['intro','profile','quiz','result'])$(k).hidden=true;
   $('detail').hidden=true;$('method').hidden=false;$('invite').hidden=false;$('tinfo').hidden=false;
-  $('imatch').hidden=!r.pair;
-  $('imatch').innerHTML=r.pair?matchHTML(r,r.pair,'보낸 친구','궁합 상대','imh'):'';
   $('ivd').textContent=NAMES[r.band];$('ivd').style.color=BCOL[r.band];
   $('icode').innerHTML=chips(r);
   dial($('idial'),sg(r.tot),'친구의 종합 점수',`친구의 종합 점수 ${sg(r.tot)}, 판정 ${NAMES[r.band]}`);setNeedle($('idial'),r.tot);
-  $('ilead').textContent='이 친구와 나의 정치 궁합은 몇 %일까요? 12문항에 답하면 바로 나옵니다.'+(r.tot<SEG[r.band][0]||r.tot>SEG[r.band][1]?' 극좌·극우는 점수뿐 아니라 급진 문항의 답까지 보고 판정하므로, 바늘과 판정이 다를 수 있습니다.':'');
-  $('join').textContent=st.a.some(v=>v!==null)?'이어서 하고 궁합 보기':'1분 테스트하고 궁합 보기';
+  $('ilead').textContent='나는 어디쯤일까요? 12문항에 답하면 바로 나옵니다.'+(r.tot<SEG[r.band][0]||r.tot>SEG[r.band][1]?' 극좌·극우는 점수뿐 아니라 급진 문항의 답까지 보고 판정하므로, 바늘과 판정이 다를 수 있습니다.':'');
+  $('join').textContent=quickDone()?'내 결과 보기':st.a.some(v=>v!==null)?'이어서 하기':'나도 1분 테스트하기';
   scrollTo({top:0});
 }
-/* 친구 링크로 들어왔을 때: 내 링크면 내 결과로, 이미 결과가 있으면 바로 궁합으로, 아니면 초대 화면으로. */
+/* 친구 링크로 들어왔을 때: 내 링크면 내 결과로, 아니면 친구의 결과를 보여준다. 친구의 결과는 저장하지 않는다. */
 function openInvite(r){
   if(r.id===st.id){leaveInvite();show(quickDone()?'result':st.scr);return}
-  st.friend={band:r.band,tot:r.tot,axes:r.axes,id:r.id};
   if(!st.a.some(v=>v!==null))st.via=true;
-  if(quickDone()){leaveInvite();show('result',true);scrollTo({top:0});return}
   save();showInvite(r);
 }
 
@@ -915,39 +885,29 @@ function drawExtra(r){
   $('sup').innerHTML=L.map(j=>`<li><span class="tag ${Q[j][2]*(st.a[j]??0)<0?'tl':'tr'}">${LAB[(st.a[j]??0)+2]} · ${AX[Q[j][1]]}</span><br>${esc(Q[j][5])}</li>`).join('')||`<li class="mute">${Math.abs(r.tot)>=15?'눈에 띄게 반대 방향으로 고른 문항이 없습니다. 일관된 답변입니다.':'아주 강하게 답한 문항이 없습니다.'}</li>`;
   $('supsub').hidden=!L.length;
 }
-async function drawCard(pair=false){
-  const me=vec(score()),f=pair?st.friend:null,W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;
+async function drawCard(){
+  const me=vec(score()),W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;
   // 이미지만 받은 사람도 찾아올 수 있게 주소를 넣는다.
   const site=document.querySelector('meta[property="og:url"]').content.replace(/^https?:\/\/|\/$/g,'');
   const x=c.getContext('2d'),F='"Pretendard Variable",Pretendard,system-ui,sans-serif';
   const put=(s,y,size,weight,color,X=W/2,max=W-120)=>{x.fillStyle=color;do{x.font=`${weight} ${size}px ${F}`}while(x.measureText(s).width>max&&(size-=2)>20);x.fillText(s,X,y)};
   // 글꼴이 글자 조각별로 나뉘어 있어, 카드에 쓸 글자를 먼저 불러온다.
-  try{const s=NAMES.join('')+Object.values(AX).join('')+Object.values(PO).flat().join('')+TIER.map(t=>t[1]).join('')+Object.values(TOPIC).join('')+site+'정치성향궁합테스트의나친구우리은몇천생연분말이통함토론각오밥상에선금지0123456789%“”?';await Promise.all([500,600,700,800].map(w=>document.fonts.load(`${w} 40px "Pretendard Variable"`,s)))}catch(e){}
+  try{const s=NAMES.join('')+Object.values(AX).join('')+Object.values(PO).flat().join('')+site+'정치성향테스트의나너는어디쯤일까좌우?';await Promise.all([500,600,700,800].map(w=>document.fonts.load(`${w} 40px "Pretendard Variable"`,s)))}catch(e){}
   x.fillStyle='#0f1419';x.fillRect(0,0,W,H);
   const css=getComputedStyle(document.documentElement),col=BCOL.map(v=>css.getPropertyValue(v.slice(4,-1)).trim());
-  x.textAlign='center';put('정치 성향 궁합 테스트',110,36,600,'#9aa4ae');
-  if(f){
-    const m=match(me,f);
-    put('나',222,34,600,'#9aa4ae',300);put('친구',222,34,600,'#9aa4ae',780);
-    put(NAMES[me.band],300,66,800,col[me.band],300,450);put(NAMES[f.band],300,66,800,col[f.band],780,450);
-    put(m.p+'%',590,290,800,'#f2efe8');put(m.t,700,54,700,'#f2efe8');
-    AK.forEach((k,i)=>{const y=840+i*88;x.fillStyle='#2a3440';x.fillRect(120,y-58,W-240,2);
-      x.textAlign='left';put(TOPIC[k],y,42,500,'#c9cfd4',120,400);x.textAlign='right';put(verdict(m.d[i]),y,42,750,'#f2efe8',W-120,400)});
-    x.textAlign='center';
-  }else{
-    put('나의 정치 성향',250,40,600,'#9aa4ae');put(NAMES[me.band],440,190,800,col[me.band]);
-    // 이미지에는 설명을 넣을 자리가 없으므로 화살표를 판정 구간 안에 둔다.
-    const X=v=>120+(v+100)/200*(W-240),[lo,hi]=SEG[me.band],px=X(Math.min(hi-3,Math.max(lo+3,me.tot)));
-    SEG.forEach(([a,b],k)=>{x.fillStyle=col[k];x.globalAlpha=k===me.band?1:.38;x.fillRect(X(a)+2,580,X(b)-X(a)-4,24)});x.globalAlpha=1;
-    x.fillStyle='#f2efe8';x.beginPath();x.moveTo(px,572);x.lineTo(px-18,540);x.lineTo(px+18,540);x.fill();
-    x.textAlign='left';put('좌',650,32,600,'#9aa4ae',120);x.textAlign='right';put('우',650,32,600,'#9aa4ae',W-120);
-    me.axes.forEach((v,i)=>{const y=780+i*100,L=300,R=780,mid=540,ps=PO[AK[i]],w=Math.abs(v)/200*(R-L);
-      x.textAlign='right';put(ps[0],y+15,44,v<0?750:500,v<0?'#f2efe8':'#7d8791',L-40);
-      x.textAlign='left';put(ps[1],y+15,44,v>0?750:500,v>0?'#f2efe8':'#7d8791',R+40);
-      x.fillStyle='#2a3440';x.fillRect(L,y-11,R-L,22);x.fillStyle=col[v<0?0:4];x.fillRect(v<0?mid-w:mid,y-11,w,22);x.fillStyle='#f2efe8';x.fillRect(mid-2,y-20,4,40)});
-    x.textAlign='center';
-  }
-  put(f?'너랑 나는 몇 %일까?':'우리 정치 궁합은 몇 %일까?',H-100,42,750,'#f2efe8');
+  x.textAlign='center';put('정치 성향 테스트',110,36,600,'#9aa4ae');
+  put('나의 정치 성향',250,40,600,'#9aa4ae');put(NAMES[me.band],440,190,800,col[me.band]);
+  // 이미지에는 설명을 넣을 자리가 없으므로 화살표를 판정 구간 안에 둔다.
+  const X=v=>120+(v+100)/200*(W-240),[lo,hi]=SEG[me.band],px=X(Math.min(hi-3,Math.max(lo+3,me.tot)));
+  SEG.forEach(([a,b],k)=>{x.fillStyle=col[k];x.globalAlpha=k===me.band?1:.38;x.fillRect(X(a)+2,580,X(b)-X(a)-4,24)});x.globalAlpha=1;
+  x.fillStyle='#f2efe8';x.beginPath();x.moveTo(px,572);x.lineTo(px-18,540);x.lineTo(px+18,540);x.fill();
+  x.textAlign='left';put('좌',650,32,600,'#9aa4ae',120);x.textAlign='right';put('우',650,32,600,'#9aa4ae',W-120);
+  me.axes.forEach((v,i)=>{const y=780+i*100,L=300,R=780,mid=540,ps=PO[AK[i]],w=Math.abs(v)/200*(R-L);
+    x.textAlign='right';put(ps[0],y+15,44,v<0?750:500,v<0?'#f2efe8':'#7d8791',L-40);
+    x.textAlign='left';put(ps[1],y+15,44,v>0?750:500,v>0?'#f2efe8':'#7d8791',R+40);
+    x.fillStyle='#2a3440';x.fillRect(L,y-11,R-L,22);x.fillStyle=col[v<0?0:4];x.fillRect(v<0?mid-w:mid,y-11,w,22);x.fillStyle='#f2efe8';x.fillRect(mid-2,y-20,4,40)});
+  x.textAlign='center';
+  put('너는 어디쯤일까?',H-100,42,750,'#f2efe8');
   put(site,H-46,30,500,'#9aa4ae');
   return c;
 }
@@ -958,13 +918,12 @@ $('start').onclick=()=>{
   st.mode='quick';st.i=firstOpen();
   show(st.age===null||st.gen===null?'profile':'quiz',true);
 };
-$('join').onclick=()=>{leaveInvite();st.pend=false;$('start').click()};
+$('join').onclick=()=>{leaveInvite();st.pend=false;if(quickDone()){show('result',true);scrollTo({top:0})}else $('start').click()};
 $('full').onclick=()=>{
   st.mode='full';st.i=firstOpen();st.pend=false;
   show(st.age===null||st.gen===null?'profile':'quiz',true);scrollTo({top:0});
 };
 $('later').onclick=()=>{st.pend=false;show('result',true);scrollTo({top:0})};
-$('match').onclick=e=>{const b=e.target.closest('button');if(b)openShare(true)};
 if(!HAS_DB){$('pnote').hidden=false;$('statnote').textContent='시작·완료·공유한 사람 수와 결과 구간별·연령대별·성별 인원만 숫자로 집계합니다. 문항별 답과 개인별 기록은 저장하지 않습니다.'}
 if(window.claude)$('plink').hidden=true;
 $('pa').onclick=e=>{const b=e.target.closest('button');if(b){st.age=+b.dataset.k;drawP();save();$('pa').querySelector(`[data-k="${st.age}"]`).focus()}};
@@ -974,12 +933,13 @@ $('pback').onclick=()=>show('intro',true);
 $('opts').onclick=e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.v)};
 $('back').onclick=()=>{if(st.i>0){st.pend=false;st.i--;drawQ();save()}};
 $('next').onclick=next;
-$('share').onclick=()=>openShare();
+$('share').onclick=openShare;
+$('deep').ontoggle=ads;
 $('sbtn').onclick=e=>{const b=e.target.closest('button');if(b)shareBy(b.dataset.k)};
 $('shx').onclick=()=>$('sheet').close();
 $('sheet').onclick=e=>{if(e.target===$('sheet')){const r=$('sheet').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('sheet').close()}};
 $('cards').onchange=e=>{st.cards=e.target.checked;if(!st.cards&&st.pend){next()}save()};
-$('redo').onclick=()=>{const k={age:st.age,gen:st.gen,cards:st.cards,friend:st.friend,sent:st.sent};st=Object.assign(fresh(),k);$('sst').textContent='';show('intro',true);scrollTo({top:0})};
+$('redo').onclick=()=>{const k={age:st.age,gen:st.gen,cards:st.cards,sent:st.sent};st=Object.assign(fresh(),k);$('sst').textContent='';show('intro',true);scrollTo({top:0})};
 addEventListener('keydown',e=>{if(st.scr!=='quiz'||!$('invite').hidden||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const k='12345'.indexOf(e.key);if(k>=0){answer(k-2);e.preventDefault()}else if(st.pend&&(e.key==='Enter'||e.key==='ArrowRight')&&!/BUTTON|A/.test(e.target.tagName)){e.preventDefault();next()}else if(e.key==='Backspace'||e.key==='ArrowLeft'){e.preventDefault();$('back').click()}});
 addEventListener('claude:export',e=>e.detail.setRows('#all',Q.map((q,j)=>({'상황':q[4],'문항':q[5],'축':AX[q[1]],'동의 시':q[2]<0?'좌':'우','급진':q[3]?'예':'','내 답':st.a[j]===null?'':LAB[st.a[j]+2]}))));
 
@@ -1093,8 +1053,8 @@ addEventListener('hashchange',route);
 const boot=d=>{if(!d||!Array.isArray(d.a)){try{d=JSON.parse(localStorage.getItem('pqz1'))}catch(e){}}if(d&&Array.isArray(d.a)&&d.a.length===Q.length){d.a=d.a.map(x=>[-2,-1,0,1,2].includes(x)?x:null);
   // 예전 저장본(mode 없음)은 36문항 순서로 답하던 것이므로 정밀 분석으로 이어 간다.
   if(!['quick','full'].includes(d.mode)){d.mode=d.a.some(x=>x!==null)?'full':'quick';d.cards=false}
-  d=Object.assign(fresh(),d);d.friend=d.friend&&okI(d.friend.band,5)&&Array.isArray(d.friend.axes)&&d.friend.axes.length===4?d.friend:null;
-  if(!['intro','profile','quiz','result'].includes(d.scr))d.scr='intro';if(d.scr==='result'&&QK.some(j=>d.a[j]===null))d.scr='quiz';d.age=okI(d.age,AGES.length)?d.age:null;d.gen=okI(d.gen,GENS.length)?d.gen:null;if(d.scr==='quiz'&&(d.age===null||d.gen===null))d.scr='profile';d.sent=typeof d.sent==='string'?d.sent:'';d.pend=false;st=d;if(st.scr==='quiz')st.i=firstOpen()}show(st.scr);route()};
+  d=Object.assign(fresh(),d);delete d.friend;
+  if(!['intro','profile','quiz','result'].includes(d.scr))d.scr='intro';if(d.scr==='result'&&QK.some(j=>d.a[j]===null))d.scr='quiz';d.age=okI(d.age,AGES.length)?d.age:null;d.gen=okI(d.gen,GPICK)?d.gen:null;if(d.scr==='quiz'&&(d.age===null||d.gen===null))d.scr='profile';d.sent=typeof d.sent==='string'?d.sent:'';d.pend=false;st=d;if(st.scr==='quiz')st.i=firstOpen()}show(st.scr);route()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
 </script>

@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { renderAll, shot } from './shot.mjs';
 
-const BASE = 'https://aseptichc-rgb.github.io/political-spectrum-test/', SITE = '정치 성향 궁합 테스트';
+const BASE = 'https://aseptichc-rgb.github.io/political-spectrum-test/', SITE = '정치 성향 테스트';
 const NAMES = ['극좌', '중도좌파', '중도', '중도우파', '극우'], COL = ['#1aa39b', '#7cc7bd', '#9aa3ab', '#e3b56a', '#d1862a'];
 const SEG = [[-100, -50], [-50, -15], [-15, 15], [15, 50], [50, 100]];
 const pt = (s, r) => { const a = Math.PI * (1 - (s + 100) / 200); return `${(250 + r * Math.cos(a)).toFixed(1)} ${(250 - r * Math.sin(a)).toFixed(1)}`; };
@@ -18,7 +18,7 @@ const dial = (on) => `<svg viewBox="0 0 500 300" style="width:520px;flex:none;ma
 NAMES.forEach((name, k) => {
   const dir = `r/${k}`, url = `${BASE}${dir}/`;
   mkdirSync(dir, { recursive: true });
-  const title = `내 정치 성향은 ‘${name}’, 우리 궁합은 몇 %일까?`, desc = '1분, 12문항이면 내 정치 성향과 우리 궁합이 나옵니다.';
+  const title = `내 정치 성향은 ‘${name}’, 너는 어디쯤일까?`, desc = '1분, 12문항이면 내 정치 성향이 좌우 어디쯤인지 나옵니다.';
   writeFileSync(`${dir}/index.html`, `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -47,9 +47,9 @@ NAMES.forEach((name, k) => {
 <body><p><a href="../../">${SITE}로 이동</a></p></body>
 </html>
 `);
-  shot(`<div style="flex:1;padding-left:70px"><div class="k">나의 정치 성향</div><div style="font-size:124px;font-weight:800;line-height:1.15;margin:12px 0 40px;color:${COL[k]}">${name}</div><div class="b">우리 궁합은 몇 %일까?</div></div>${dial(k)}`, `${dir}/og.png`);
+  shot(`<div style="flex:1;padding-left:70px"><div class="k">나의 정치 성향</div><div style="font-size:124px;font-weight:800;line-height:1.15;margin:12px 0 40px;color:${COL[k]}">${name}</div><div class="b">너는 어디쯤일까?</div></div>${dial(k)}`, `${dir}/og.png`);
 });
-shot(`<div style="flex:1;padding-left:70px"><div class="k">${SITE}</div><div style="font-size:84px;font-weight:800;line-height:1.14;margin:14px 0 20px">우리, 정치<br>얘기해도 될까?</div>
-<div style="font-size:32px;color:#c9cfd4;margin-bottom:36px;white-space:nowrap">12문항으로 보는 내 성향과 우리 궁합</div><div class="b">1분이면 나와요</div></div>${dial()}`, 'og.png');
+shot(`<div style="flex:1;padding-left:70px"><div class="k">${SITE}</div><div style="font-size:84px;font-weight:800;line-height:1.14;margin:14px 0 20px">나는 좌우<br>어디쯤일까?</div>
+<div style="font-size:32px;color:#c9cfd4;margin-bottom:36px;white-space:nowrap">12문항으로 보는 내 정치 성향</div><div class="b">1분이면 나와요</div></div>${dial()}`, 'og.png');
 await renderAll();
 console.log('공유 페이지', NAMES.length, '개와 og.png를 만들었습니다.');
