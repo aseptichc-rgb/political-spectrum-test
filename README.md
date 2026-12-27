@@ -25,5 +25,5 @@
 광고는 결과 화면 두 곳에만 나옵니다. 게시자 ID나 광고 단위 ID가 비어 있으면 광고 스크립트를 불러오지 않습니다.
 
 1. 게시자 ID는 `index.html`의 `google-adsense-account` 메타 태그에 들어 있습니다. 사이트 소유권 확인에도 쓰입니다.
-2. 승인 후 애드센스에서 반응형 디스플레이 광고 단위 2개를 만들고, `class="ad"`인 두 요소의 `data-slot`에 광고 단위 ID를 넣습니다.
+2. 광고 단위 ID는 `class="ad"`인 두 요소의 `data-slot`에 들어 있습니다(`political-test-result-top`, `political-test-result-bottom`). 사이트가 승인되기 전에는 광고가 나오지 않습니다.
 3. `ads.txt`는 도메인 최상위에서 열려야 합니다. 커스텀 도메인을 이 저장소에 연결하면 그대로 동작하고, `github.io` 주소를 쓰면 `aseptichc-rgb.github.io` 저장소에 복사해야 합니다.
