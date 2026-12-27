@@ -15,10 +15,11 @@ export default async function handler(req, res) {
   } catch {
     return res.status(400).end();
   }
-  if (!b || !['start', 'done', 'share', 'full'].includes(b.e)) return res.status(400).end();
+  if (!b || !['start', 'done', 'share', 'full', 'c-start', 'c-done', 'c-share'].includes(b.e)) return res.status(400).end();
   const fields = [`day|${kstDay()}|${b.e}`];
+  // c-로 시작하는 것은 나라 매칭 시험판(country/)이다.
   // 친구 링크로 들어온 사람은 따로 한 번 더 센다. done-inv ÷ done이 초대로 들어온 비율이다.
-  if (b.inv === 1 && (b.e === 'start' || b.e === 'done')) fields.push(`day|${kstDay()}|${b.e}-inv`);
+  if (b.inv === 1 && /^(c-)?(start|done)$/.test(b.e)) fields.push(`day|${kstDay()}|${b.e}-inv`);
   if (b.e === 'full') {
     if (!int(b.band, 5)) return res.status(400).end();
     fields.push(`full|${b.band}`);
