@@ -16,8 +16,8 @@
 
 ## 애드센스 켜기
 
-광고는 결과 화면 두 곳에만 나옵니다. 아래 값이 비어 있으면 광고 스크립트를 불러오지 않습니다.
+광고는 결과 화면 두 곳에만 나옵니다. 게시자 ID나 광고 단위 ID가 비어 있으면 광고 스크립트를 불러오지 않습니다.
 
-1. `index.html`의 `google-adsense-account` 메타 태그 `content`에 게시자 ID(`ca-pub-` + 숫자 16자리)를 넣습니다. 사이트 소유권 확인에도 쓰입니다.
+1. 게시자 ID는 `index.html`의 `google-adsense-account` 메타 태그에 들어 있습니다. 사이트 소유권 확인에도 쓰입니다.
 2. 승인 후 애드센스에서 반응형 디스플레이 광고 단위 2개를 만들고, `class="ad"`인 두 요소의 `data-slot`에 광고 단위 ID를 넣습니다.
-3. 도메인 최상위의 `/ads.txt`에 `google.com, pub-숫자16자리, DIRECT, f08c47fec0942fa0`을 올립니다. `github.io` 주소에서는 이 저장소가 아니라 `aseptichc-rgb.github.io` 저장소에 올려야 합니다. 커스텀 도메인을 이 저장소에 연결했다면 이 저장소 최상위에 둡니다.
+3. `ads.txt`는 도메인 최상위에서 열려야 합니다. 커스텀 도메인을 이 저장소에 연결하면 그대로 동작하고, `github.io` 주소를 쓰면 `aseptichc-rgb.github.io` 저장소에 복사해야 합니다.
