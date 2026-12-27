@@ -264,6 +264,7 @@ ul.qs .qx{font-size:15px;line-height:1.45}
 <section id="profile" class="prof" hidden>
 <h2 tabindex="-1" id="ph">먼저 두 가지만 알려주세요</h2>
 <p class="lead">연령대와 성별은 집단별 통계에만 쓰입니다. 이름은 저장하지 않으며, 원하지 않으면 ‘밝히지 않음’을 고르세요.</p>
+<p class="small mute" id="pnote" hidden>테스트를 마치면 결과 구간과 연령대·성별을 인원수로만 더합니다. 문항별 답과 개인별 기록은 저장하지 않습니다.</p>
 <fieldset><legend id="lgA">연령대</legend><div class="pills" id="pa" role="group" aria-labelledby="lgA"></div></fieldset>
 <fieldset><legend id="lgG">성별</legend><div class="pills" id="pgn" role="group" aria-labelledby="lgG"></div></fieldset>
 <div class="acts"><button class="pri" id="go" disabled>문항 시작</button><button class="ghost" id="pback">← 처음으로</button></div>
@@ -479,6 +480,23 @@ const AGES=['10대','20대','30대','40대','50대','60대 이상','밝히지 �
 const GENS=['남성','여성','기타','밝히지 않음'];
 const fresh=()=>({scr:'intro',i:0,a:Array(Q.length).fill(null),age:null,gen:null,sent:''});
 let st=fresh();
+const HAS_DB=!!window.claude?.use;
+
+/* 참여 집계: 배포된 사이트에서만, 숫자를 더하는 데 필요한 값만 보낸다. 서버 코드는 stats/ */
+const STATS=!HAS_DB&&location.hostname==='aseptichc-rgb.github.io'?'https://political-spectrum-stats.vercel.app/api/hit':'';
+const counted={};
+function hit(e,extra){
+  if(!STATS)return;
+  const once=e!=='share',k='pqz-'+e;
+  if(once){
+    try{if(localStorage.getItem(k))return}catch(x){}
+    if(counted[e])return;counted[e]=true;
+  }
+  fetch(STATS,{method:'POST',body:JSON.stringify({e,...extra}),keepalive:true}).then(r=>{
+    if(!r.ok)throw 0;
+    if(once)try{localStorage.setItem(k,'1')}catch(x){}
+  }).catch(()=>{counted[e]=false});
+}
 const save=()=>{try{localStorage.setItem('pqz1',JSON.stringify(st))}catch(e){}};
 window.claude?.hot?.snapshot(()=>st);
 
@@ -503,7 +521,7 @@ function show(s,focus){
   $('invite').hidden=true;
   for(const k of['intro','profile','quiz','result'])$(k).hidden=k!==s;
   $('detail').hidden=s!=='result';$('method').hidden=s==='quiz'||s==='profile';
-  if(s==='profile')drawP();if(s==='quiz')drawQ();if(s==='result'){drawR();submit()}save();
+  if(s==='profile')drawP();if(s==='quiz'){drawQ();hit('start')}if(s==='result'){drawR();submit();if(st.age!==null&&st.gen!==null)hit('done',{band:score().band,age:st.age,gen:st.gen})}save();
   if(focus)$({quiz:'qt',result:'vd',intro:'start',profile:'ph'}[s]).focus({preventScroll:true});
 }
 function drawP(){
@@ -721,11 +739,10 @@ async function shareImage(){
 dial($('dial0'),'?','당신은 어디에?');
 $('all').innerHTML=Q.map((q,j)=>`<li><span class="tag ${q[2]<0?'tl':'tr'}">${j+1}. 동의 시 ${q[2]<0?'좌':'우'}${q[3]?' · 급진':''} · ${AX[q[1]]}</span><br><span class="mute">${esc(q[4])}</span><br><b>${esc(q[5])}</b><span class="en">${esc(q[6])} ${esc(q[7])}</span></li>`).join('');
 
-const HAS_DB=!!window.claude?.use;
-$('start').onclick=()=>{if(HAS_DB)show('profile',true);else{st.i=Math.max(0,st.a.indexOf(null));show('quiz',true)}};
+$('start').onclick=()=>show('profile',true);
 $('join').onclick=()=>{leaveInvite();if(st.scr==='intro')$('start').click();else show(st.scr,true)};
 $('joinnew').onclick=()=>{leaveInvite();$('redo').click();$('start').click()};
-if(!HAS_DB)$('statnote').hidden=true;
+if(!HAS_DB){$('pnote').hidden=false;$('statnote').textContent='시작·완료·공유 횟수와 결과 구간별·연령대별·성별 인원만 숫자로 집계합니다. 문항별 답과 개인별 기록은 저장하지 않습니다.'}
 $('pa').onclick=e=>{const b=e.target.closest('button');if(b){st.age=+b.dataset.k;drawP();save();$('pa').querySelector(`[data-k="${st.age}"]`).focus()}};
 $('pgn').onclick=e=>{const b=e.target.closest('button');if(b){st.gen=+b.dataset.k;drawP();save();$('pgn').querySelector(`[data-k="${st.gen}"]`).focus()}};
 $('go').onclick=()=>{if(st.age===null||st.gen===null)return;st.i=Math.max(0,st.a.indexOf(null));show('quiz',true)};
@@ -734,11 +751,11 @@ $('opts').onclick=e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.
 $('back').onclick=()=>{if(st.i>0){st.pend=false;st.i--;drawQ();save()}};
 $('next').onclick=next;
 $('mk').onclick=showCard;
-$('ishare').onclick=shareImage;
+$('ishare').onclick=()=>{hit('share');shareImage()};
 $('cards').onchange=e=>{st.cards=e.target.checked;if(!st.cards&&st.pend){next()}save()};
 $('redo').onclick=()=>{const k={age:st.age,gen:st.gen,cards:st.cards};st=Object.assign(fresh(),k);$('sst').textContent='';show('intro',true);scrollTo({top:0})};
-$('copy').onclick=()=>copyShare(shareData());
-$('kshare').onclick=shareKakao;
+$('copy').onclick=()=>{hit('share');copyShare(shareData())};
+$('kshare').onclick=()=>{hit('share');shareKakao()};
 addEventListener('keydown',e=>{if(st.scr!=='quiz'||!$('invite').hidden||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const k='12345'.indexOf(e.key);if(k>=0){answer(k-2);e.preventDefault()}else if(st.pend&&(e.key==='Enter'||e.key==='ArrowRight')&&!/BUTTON|A/.test(e.target.tagName)){e.preventDefault();next()}else if(e.key==='Backspace'||e.key==='ArrowLeft'){e.preventDefault();$('back').click()}});
 addEventListener('claude:export',e=>e.detail.setRows('#all',Q.map((q,j)=>({'상황':q[4],'문항':q[5],'축':AX[q[1]],'동의 시':q[2]<0?'좌':'우','급진':q[3]?'예':'','내 답':st.a[j]===null?'':LAB[st.a[j]+2]}))));
 
@@ -783,7 +800,7 @@ function route(){
   if(!$('invite').hidden)show(st.scr);
   if(!on)return;
   scrollTo({top:0});$('dhd').focus({preventScroll:true});
-  if(!window.claude?.use){dmsg('이 화면은 claude.ai에서 열었을 때만 응답을 불러옵니다.');return}
+  if(!window.claude?.use){dmsg('참여 현황은 운영자 전용 링크에서 볼 수 있습니다.');return}
   if(!READY){dmsg('응답을 불러오는 중입니다.');return}
   if(!DB){dmsg('응답 저장소에 연결하지 못했습니다. 로그인했는지 확인해 주세요.');return}
   if(!ADMIN){dmsg('대시보드는 이 페이지의 소유자와 편집자만 볼 수 있습니다.');return}
@@ -849,7 +866,7 @@ $('csv').onclick=async()=>{
 };
 addEventListener('hashchange',route);
 
-const boot=d=>{if(!d||!Array.isArray(d.a)){try{d=JSON.parse(localStorage.getItem('pqz1'))}catch(e){}}if(d&&Array.isArray(d.a)&&d.a.length===Q.length){d.a=d.a.map(x=>[-2,-1,0,1,2].includes(x)?x:null);d.i=Math.min(Math.max(0,d.i|0),Q.length-1);if(!['intro','profile','quiz','result'].includes(d.scr))d.scr='intro';if(d.scr==='result'&&d.a.includes(null))d.scr='quiz';d.age=okI(d.age,AGES.length)?d.age:null;d.gen=okI(d.gen,GENS.length)?d.gen:null;if(HAS_DB&&d.scr==='quiz'&&(d.age===null||d.gen===null))d.scr='profile';if(!HAS_DB&&d.scr==='profile')d.scr='intro';d.sent=typeof d.sent==='string'?d.sent:'';d.pend=false;st=d}show(st.scr);route()};
+const boot=d=>{if(!d||!Array.isArray(d.a)){try{d=JSON.parse(localStorage.getItem('pqz1'))}catch(e){}}if(d&&Array.isArray(d.a)&&d.a.length===Q.length){d.a=d.a.map(x=>[-2,-1,0,1,2].includes(x)?x:null);d.i=Math.min(Math.max(0,d.i|0),Q.length-1);if(!['intro','profile','quiz','result'].includes(d.scr))d.scr='intro';if(d.scr==='result'&&d.a.includes(null))d.scr='quiz';d.age=okI(d.age,AGES.length)?d.age:null;d.gen=okI(d.gen,GENS.length)?d.gen:null;if(d.scr==='quiz'&&(d.age===null||d.gen===null))d.scr='profile';d.sent=typeof d.sent==='string'?d.sent:'';d.pend=false;st=d}show(st.scr);route()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
 </script>
