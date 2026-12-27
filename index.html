@@ -294,8 +294,8 @@ ul.qs .qx{font-size:15px;line-height:1.45}
 <h1 class="verdict" id="vd" tabindex="-1"></h1>
 <p class="typeline" id="tline"></p>
 <p class="lead" id="vdesc"></p>
-<div class="acts"><button class="kakao" id="kshare">카카오톡 공유</button><button class="ghost" id="copy">결과·링크 복사</button><button class="ghost" id="redo">다시 하기</button></div>
-<p class="sharehint small">휴대폰은 공유 메뉴에서 카카오톡을 선택하세요. PC에서는 결과·링크를 복사해 채팅방에 붙여넣을 수 있습니다.</p>
+<div class="acts"><button class="kakao" id="kshare">카카오톡 공유</button><button class="ghost" id="ishare">결과 이미지 보내기</button><button class="ghost" id="copy">결과·링크 복사</button><button class="ghost" id="redo">다시 하기</button></div>
+<p class="sharehint small">휴대폰은 공유 메뉴에서 카카오톡을 선택하세요. PC에서는 복사된 내용이나 이미지를 채팅방에 붙여넣으면(Ctrl+V) 됩니다.</p>
 <p class="mute small" id="cst" role="status" aria-live="polite"></p>
 <textarea id="cpt" readonly hidden style="width:100%;margin-top:12px;font:inherit;font-size:14px;border-radius:10px;padding:10px;background:var(--night2);color:var(--nink);border:1px solid var(--nl)" rows="6" aria-label="공유할 결과와 참여 링크"></textarea>
 <p id="sst" role="status" aria-live="polite"></p>
@@ -592,6 +592,8 @@ function matchType(r){
 function shareData(){
   const r=score(),type=matchType(r)[0].x;
   const url=new URL(document.querySelector('meta[property="og:url"]').content);
+  // 카카오톡 미리보기는 # 뒤를 읽지 못하므로, 구간별 미리보기 이미지가 있는 페이지를 거쳐 온다.
+  url.pathname+=`r/${r.band}/`;
   url.hash='result='+[1,r.band,r.tot,...r.axes.map(([,v])=>v),type.k].join('.');
   const text=`나는 ${NAMES[r.band]} (종합 ${sg(r.tot)}) · ${type.n}\n`+
     r.axes.map(([k,v])=>`${AX[k]} ${sg(v)}`).join(' · ')+
@@ -672,7 +674,7 @@ function drawExtra(r){
   $('sup').innerHTML=L.map(j=>`<li><span class="tag ${Q[j][2]*(st.a[j]??0)<0?'tl':'tr'}">${LAB[(st.a[j]??0)+2]} · ${AX[Q[j][1]]}</span><br>${esc(Q[j][5])}</li>`).join('')||'<li class="mute">눈에 띄게 반대 방향으로 고른 문항이 없습니다. 일관된 답변입니다.</li>';
   $('shimg').hidden=true;
 }
-async function share(){
+async function drawCard(){
   const r=score(),b=matchType(r)[0].x,W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;
   const x=c.getContext('2d'),F='"Pretendard Variable",Pretendard,system-ui,sans-serif';
   try{await document.fonts.ready}catch(e){}
@@ -693,7 +695,28 @@ async function share(){
     x.fillStyle=v<0?'#1aa39b':'#d1862a';const ww=Math.abs(v)/100*(L1-L0)/2;x.fillRect(v<0?mid-ww:mid,y-8,ww,18);
     x.fillStyle='#f2efe8';x.fillRect(mid-2,y-16,4,34);x.textAlign='right';x.font=`700 34px ${F}`;x.fillText(sg(v),W-110,y+12)});
   x.textAlign='center';x.fillStyle='#9aa4ae';x.font=`400 28px ${F}`;x.fillText('세계 비교 기준 · 참고용',cx,H-60);
-  const im=$('shimg');im.src=c.toDataURL('image/png');im.hidden=false;
+  return c;
+}
+const cardBlob=async()=>{const c=await drawCard();return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('toBlob')),'image/png'))};
+async function showCard(){
+  const im=$('shimg');im.src=(await drawCard()).toDataURL('image/png');im.hidden=false;
+}
+async function shareImage(){
+  const say=t=>{$('cst').textContent=t};
+  say('');$('cpt').hidden=true;
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare){
+    try{
+      const files=[new File([await cardBlob()],'political-spectrum-result.png',{type:'image/png'})];
+      if(navigator.canShare({files})){await navigator.share({files});return}
+    }catch(e){if(e.name==='AbortError')return}
+  }else{
+    try{
+      await navigator.clipboard.write([new ClipboardItem({'image/png':cardBlob()})]);
+      say('결과 이미지를 복사했습니다. 카카오톡 채팅방에 붙여넣어(Ctrl+V) 보내세요.');return;
+    }catch(e){}
+  }
+  await showCard();$('shimg').scrollIntoView({block:'center'});
+  say('아래 ‘공유용 이미지’를 저장해 카카오톡으로 보내세요.');
 }
 dial($('dial0'),'?','당신은 어디에?');
 $('all').innerHTML=Q.map((q,j)=>`<li><span class="tag ${q[2]<0?'tl':'tr'}">${j+1}. 동의 시 ${q[2]<0?'좌':'우'}${q[3]?' · 급진':''} · ${AX[q[1]]}</span><br><span class="mute">${esc(q[4])}</span><br><b>${esc(q[5])}</b><span class="en">${esc(q[6])} ${esc(q[7])}</span></li>`).join('');
@@ -710,7 +733,8 @@ $('pback').onclick=()=>show('intro',true);
 $('opts').onclick=e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.v)};
 $('back').onclick=()=>{if(st.i>0){st.pend=false;st.i--;drawQ();save()}};
 $('next').onclick=next;
-$('mk').onclick=share;
+$('mk').onclick=showCard;
+$('ishare').onclick=shareImage;
 $('cards').onchange=e=>{st.cards=e.target.checked;if(!st.cards&&st.pend){next()}save()};
 $('redo').onclick=()=>{const k={age:st.age,gen:st.gen,cards:st.cards};st=Object.assign(fresh(),k);$('sst').textContent='';show('intro',true);scrollTo({top:0})};
 $('copy').onclick=()=>copyShare(shareData());
