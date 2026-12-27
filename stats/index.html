@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>참여 현황 · 정치 성향 스펙트럼 테스트</title>
+<title>참여 현황 · 정치 캐릭터 궁합 테스트</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f2efe8,#12161b);--card:light-dark(#fbfaf7,#1a2027);--ink:light-dark(#161a1f,#ebe8e1);--mute:light-dark(#5d646c,#9aa4ae);--line:light-dark(#dcd7cc,#2c3540);
 --start:light-dark(#a9b0b7,#5b6772);--done:light-dark(#0d7a74,#2fb3aa);--b0:#1aa39b;--b1:#7cc7bd;--b2:#9aa3ab;--b3:#e3b56a;--b4:#d1862a}
@@ -19,7 +19,7 @@ p{margin:0}.mute{color:var(--mute);font-size:14px}
 button,input{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px}
 button{cursor:pointer;font-weight:600}button:hover,button[aria-pressed=true]{border-color:var(--ink)}
 :focus-visible{outline:2px solid var(--done);outline-offset:2px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px)}
 .kpis b{display:block;font-size:clamp(28px,5vw,38px);line-height:1.15;letter-spacing:-.03em}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.wide{grid-column:1/-1}
@@ -55,7 +55,8 @@ td,th{padding:6px 4px;border-top:1px solid var(--line);text-align:right;font-wei
 <div class="key"><span style="--c:var(--start)">시작</span><span style="--c:var(--done)">완료</span></div>
 <div id="days"></div><div class="ax" id="ax"></div>
 <details><summary>날짜별 표 보기</summary><div class="tw"><table><thead><tr><th>날짜</th><th>시작</th><th>완료</th><th>공유</th></tr></thead><tbody id="tb"></tbody></table></div></details></section>
-<section class="card wide"><div class="ch"><h2>결과 분포</h2></div><div id="bands"></div></section>
+<section class="card"><div class="ch"><h2>결과 분포</h2></div><p class="mute">첫 완료 기준입니다. 빠른 12문항에서는 극좌·극우를 판정하지 않습니다.</p><div id="bands"></div></section>
+<section class="card"><div class="ch"><h2>정밀 분석 결과 분포</h2></div><p class="mute">36문항을 모두 마친 사람입니다.</p><div id="fulls"></div></section>
 <section class="card"><div class="ch"><h2>연령대별 결과</h2></div><div class="key" data-bands></div><div id="age"></div></section>
 <section class="card"><div class="ch"><h2>성별 결과</h2></div><div class="key" data-bands></div><div id="gen"></div></section>
 </div>
@@ -88,11 +89,12 @@ async function load(){
 }
 function draw(){
   const sum=e=>Object.entries(D).reduce((s,[k,v])=>s+(k.startsWith('day|')&&k.endsWith('|'+e)?v:0),0),s=sum('start'),d=sum('done');
-  $('kpis').innerHTML=[['완료한 사람',f(d),`오늘 ${f(day(kst(0),'done'))}`],['시작한 사람',f(s),`오늘 ${f(day(kst(0),'start'))}`],['완료율',pc(d,s),'시작 대비 완료'],['공유한 사람',f(sum('share')),`오늘 ${f(day(kst(0),'share'))}`]].map(([l,v,n])=>`<div class="card"><span class="mute">${l}</span><b>${v}</b><span class="mute">${n}</span></div>`).join('');
+  $('kpis').innerHTML=[['완료한 사람',f(d),`오늘 ${f(day(kst(0),'done'))}`],['시작한 사람',f(s),`오늘 ${f(day(kst(0),'start'))}`],['완료율',pc(d,s),'시작 대비 완료'],['공유한 사람',f(sum('share')),`완료 대비 ${pc(sum('share'),d)}`],['친구 초대로 완료',f(sum('done-inv')),`확산 지수 K ${d?(sum('done-inv')/d).toFixed(2):'–'} · 1을 넘으면 저절로 퍼짐`],['정밀 분석 완료',f(sum('full')),`완료 대비 ${pc(sum('full'),d)}`]].map(([l,v,n])=>`<div class="card"><span class="mute">${l}</span><b>${v}</b><span class="mute">${n}</span></div>`).join('');
   const w=D.writes30||0;$('cap').textContent=`최근 30일 저장 ${f(w)} / 1,800회`+(w>=1800?' · 무료 한도 보호를 위해 새 집계를 멈췄습니다.':w>=1400?' · 한도에 가까워졌습니다. 다 차면 새 집계가 멈춥니다.':'');$('cap').style.color=w>=1400?'var(--ink)':'';
   days();
-  const bn=B.map((_,k)=>D['band|'+k]||0),t=bn.reduce((a,b)=>a+b,0),mx=Math.max(1,...bn);
-  $('bands').innerHTML=B.map((n,k)=>`<div class="row"><span>${n}</span><div class="bar">${bn[k]?`<i style="width:${bn[k]/mx*100}%;background:var(--b${k})"></i>`:''}</div><span class="n"><b>${f(bn[k])}명</b> ${pc(bn[k],t)}</span></div>`).join('');
+  const dist=(id,key)=>{const bn=B.map((_,k)=>D[key+'|'+k]||0),t=bn.reduce((a,b)=>a+b,0),mx=Math.max(1,...bn);
+  $(id).innerHTML=B.map((n,k)=>`<div class="row"><span>${n}</span><div class="bar">${bn[k]?`<i style="width:${bn[k]/mx*100}%;background:var(--b${k})"></i>`:''}</div><span class="n"><b>${f(bn[k])}명</b> ${pc(bn[k],t)}</span></div>`).join('')};
+  dist('bands','band');dist('fulls','full');
   const grp=(id,L)=>{$(id).innerHTML=L.map((n,g)=>{const c=B.map((_,k)=>D[`${id}|${g}|${k}`]||0),m=c.reduce((a,b)=>a+b,0);return `<div class="row"><span>${n}</span><div class="bar">${c.map((v,k)=>v?`<i tabindex="0" data-t="${n} · ${B[k]}\n${f(v)}명 (${pc(v,m)})" style="flex:${v};background:var(--b${k})"></i>`:'').join('')}</div><span class="n"><b>${f(m)}명</b></span></div>`}).join('')};
   grp('age',A);grp('gen',G);
 }

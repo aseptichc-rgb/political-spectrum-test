@@ -15,8 +15,14 @@ export default async function handler(req, res) {
   } catch {
     return res.status(400).end();
   }
-  if (!b || !['start', 'done', 'share'].includes(b.e)) return res.status(400).end();
+  if (!b || !['start', 'done', 'share', 'full'].includes(b.e)) return res.status(400).end();
   const fields = [`day|${kstDay()}|${b.e}`];
+  // 친구 링크로 들어온 사람은 따로 한 번 더 센다. done-inv ÷ done이 초대로 들어온 비율이다.
+  if (b.inv === 1 && (b.e === 'start' || b.e === 'done')) fields.push(`day|${kstDay()}|${b.e}-inv`);
+  if (b.e === 'full') {
+    if (!int(b.band, 5)) return res.status(400).end();
+    fields.push(`full|${b.band}`);
+  }
   if (b.e === 'done') {
     if (!int(b.band, 5) || !int(b.age, 7) || !int(b.gen, 4)) return res.status(400).end();
     // 연령대와 성별을 서로 엮지 않고 따로 더한다.
