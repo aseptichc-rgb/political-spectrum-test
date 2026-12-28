@@ -137,7 +137,7 @@ html:has(.sheet[open]){overflow:hidden}
 .shead h2{font-size:18px;margin:0}
 .shead button{width:44px;margin-right:-12px;font-size:26px;line-height:1;color:var(--nmute)}
 .shead button:hover{color:var(--nink)}
-.shimg{display:block;width:auto;height:min(44dvh,360px);aspect-ratio:4/5;max-width:100%;margin:0 auto;border-radius:14px;background:var(--night)}
+.shimg{display:block;width:auto;height:min(40dvh,340px);aspect-ratio:4/5;max-width:100%;margin:0 auto;border-radius:14px;background:var(--night)}
 .stip{margin:10px 0 0;text-align:center;color:var(--nmute)}
 .sbtn{display:grid;gap:10px;margin-top:18px}
 .sbtn button{font-size:16px;font-weight:700;padding:11px 20px;transform:none}
@@ -145,6 +145,9 @@ html:has(.sheet[open]){overflow:hidden}
 .sbtn .ghost:hover{border-color:var(--nink)}
 .sbtn .kakao{background:#fee500;color:#191600}
 .sbtn .kakao:hover{background:#f5db00}
+.sns{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:10px;font-size:14px;color:var(--nmute)}
+.sns a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--nink);font-weight:600;text-underline-offset:3px}
+.hide{display:flex;justify-content:center;margin-top:8px}
 .sbtn button:disabled{opacity:.45;cursor:default}
 .sheet #cst{margin:10px 0 0;min-height:1.65em;text-align:center;color:var(--nink)}
 #cpt{width:100%;margin-top:12px;font:inherit;font-size:14px;border-radius:10px;padding:10px;background:var(--night);color:var(--nink);border:1px solid var(--nl)}
@@ -455,6 +458,10 @@ ul.qs .qx{font-size:15px;line-height:1.45}
 <aside class="ad" data-slot="1981968257" aria-label="광고" hidden></aside>
 </div>
 </details>
+<div class="panel full more">
+<div><h3>친구는 어디쯤일까요?</h3><p class="mute">결과 그림과 테스트 링크를 함께 보냅니다. 내 결과는 숨길 수도 있습니다.</p></div>
+<button class="pri" id="share2">친구에게 보내기</button>
+</div>
 </div>
 </div></section>
 
@@ -487,7 +494,9 @@ ul.qs .qx{font-size:15px;line-height:1.45}
 <div class="shead"><h2 id="sht" tabindex="-1" autofocus>결과 공유하기</h2><button id="shx" aria-label="닫기">×</button></div>
 <img class="shimg" id="shimg" alt="">
 <p class="stip small" id="stip" hidden>이미지를 길게 누르면 저장할 수 있어요</p>
+<div class="hide"><label class="tog"><input type="checkbox" id="secret">내 결과는 숨기고 보내기</label></div>
 <div class="sbtn" id="sbtn"></div>
+<div class="sns" id="sns" role="group" aria-label="SNS에 올리기"><a data-k="x" target="_blank" rel="noopener">X</a><a data-k="threads" target="_blank" rel="noopener">스레드</a><a data-k="fb" target="_blank" rel="noopener">페이스북</a></div>
 <p class="small" id="cst" role="status"></p>
 <textarea id="cpt" readonly hidden rows="5" aria-label="공유할 글과 링크"></textarea>
 </dialog>
@@ -738,9 +747,11 @@ function matchType(r){
 
 /* 링크 형식: #result=2.구간.종합.경제.사회.통치.국제.id. # 뒤는 서버로 전송되지 않는다. */
 const pack=x=>[2,x.band,x.tot,...x.axes,x.id].join('.');
-function shareData(){
+/* 결과를 숨긴 링크와 이미지의 QR에는 결과 대신 친구 초대라는 표시(#f)만 넣는다. */
+function shareData(secret){
   const me={...vec(score()),id:st.id};
   const url=new URL(document.querySelector('meta[property="og:url"]').content);
+  if(secret){url.hash='f';return{title:'정치 성향 테스트',text:'내 정치 성향, 어디쯤일 것 같아?\n\n너도 1분이면 나와',url:url.href}}
   // 카카오톡 미리보기는 # 뒤를 읽지 못하므로, 구간별 미리보기 이미지가 있는 페이지를 거쳐 온다.
   url.pathname+=`r/${me.band}/`;
   url.hash='result='+pack(me);
@@ -768,15 +779,21 @@ function loadKakao(){
 const BLANK='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E';
 let sh={};
 function openShare(){
-  const me=sh={data:shareData(),file:null};
+  $('secret').checked=false;
+  prepShare(false);$('sheet').showModal();$('sheet').scrollTop=0;
+}
+function prepShare(secret){
+  const me=sh={data:shareData(secret),file:null},d=me.data,T=encodeURIComponent(d.text),U=encodeURIComponent(d.url);
+  const to={x:`https://twitter.com/intent/tweet?text=${T}&url=${U}`,threads:`https://www.threads.net/intent/post?text=${T}&url=${U}`,fb:`https://www.facebook.com/sharer/sharer.php?u=${U}`};
+  for(const a of $('sns').children)a.href=to[a.dataset.k];
   $('cst').textContent='';$('cpt').hidden=true;$('stip').hidden=true;
   $('shimg').hidden=false;$('shimg').src=BLANK;$('shimg').alt='';
-  drawShare();$('sheet').showModal();$('sheet').scrollTop=0;
+  drawShare();
   loadKakao().then(ok=>{if(ok&&sh===me)drawShare()});
-  drawCard().then(async c=>{
+  drawCard(secret).then(async c=>{
     const b=await new Promise(ok=>c.toBlob(ok,'image/png'));
     if(sh!==me)return;
-    $('shimg').src=c.toDataURL('image/png');$('shimg').alt='공유할 결과 이미지';
+    $('shimg').src=c.toDataURL('image/png');$('shimg').alt=secret?'결과를 숨긴 공유 이미지. 테스트로 가는 QR 코드가 있습니다.':'공유할 결과 이미지. 테스트로 가는 QR 코드가 있습니다.';
     me.file=b&&new File([b],'political-result.png',{type:'image/png'});me.failed=!b;
     drawShare();
   }).catch(()=>{if(sh===me){me.failed=true;$('shimg').hidden=true;drawShare()}});
@@ -784,12 +801,13 @@ function openShare(){
 /* 기기에서 되는 방법만 버튼으로 보여준다. 카카오톡 같은 앱 안의 브라우저는 파일 저장이 안 되어 길게 누르기를 안내한다. */
 function drawShare(){
   const b=[],send=touch&&typeof navigator.share==='function',f=sh.file;
-  let files=false;try{files=touch&&!!navigator.canShare?.({files:[f||new File(['x'],'a.png',{type:'image/png'})]})}catch(e){}
+  let files=false;try{files=touch&&!!navigator.canShare?.({files:[f||new File(['x'],'a.png',{type:'image/png'})],text:'a'})}catch(e){}
   sh.files=files;
   if(kakaoReady())b.push(['kakao','카카오톡으로 보내기']);
-  else if(send)b.push(['send','친구에게 보내기']);
+  else if(send)b.push(['send','친구에게 링크 보내기']);
+  if(!sh.failed&&files)b.push(['image','이미지와 링크 같이 보내기']);
   b.push(['copy','링크 복사']);
-  if(!sh.failed&&(files||!inApp))b.push(['image',files?'이미지 보내기':'이미지 저장']);
+  if(!sh.failed&&!files&&!inApp)b.push(['image','이미지 저장하고 링크 복사']);
   $('stip').hidden=!(f&&!files&&inApp);
   // 누르는 도중에 버튼이 바뀌지 않도록, 구성이 같으면 다시 그리지 않는다.
   const key=b.join(),box=$('sbtn');
@@ -802,8 +820,11 @@ function drawShare(){
   const im=box.querySelector('[data-k=image]');if(im)im.disabled=!f;
 }
 const say=t=>{$('cst').textContent=t};
+const shareText=()=>`${sh.data.text}\n${sh.data.url}`;
+/* 이미지와 글을 함께 보내도 받는 앱이 글을 버릴 수 있어, 링크를 미리 복사해 둔다. */
+const copyQuiet=async()=>{try{await navigator.clipboard.writeText(shareText());return true}catch(e){return false}};
 async function copyShare(){
-  const d=sh.data,text=`${d.text}\n${d.url}`,ta=$('cpt'),from=document.activeElement;
+  const text=shareText(),ta=$('cpt'),from=document.activeElement;
   let ok=false;
   try{await navigator.clipboard.writeText(text);ok=true}catch(e){
     ta.hidden=false;ta.value=text;ta.focus();ta.select();
@@ -824,10 +845,14 @@ async function shareBy(k){
     if(k==='kakao')return sendKakao();
     if(k==='send')return await navigator.share(sh.data);
     if(k==='image'){
-      if(sh.files)return await navigator.share({files:[sh.file]});
+      const copied=copyQuiet();
+      if(sh.files){
+        await navigator.share({files:[sh.file],text:shareText()});
+        return say(await copied?'이미지만 갔다면 채팅방에 붙여넣으세요. 링크를 복사해 뒀어요.':'이미지만 갔다면 ‘링크 복사’로 링크도 보내 주세요.');
+      }
       const a=document.createElement('a'),u=URL.createObjectURL(sh.file);
       a.href=u;a.download=sh.file.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);
-      return say('이미지를 저장했어요.');
+      return say(await copied?'이미지를 저장하고 링크도 복사했어요.':'이미지를 저장했어요. ‘링크 복사’로 링크도 함께 보내 주세요.');
     }
   }catch(e){
     if(e?.name==='AbortError')return;
@@ -844,6 +869,9 @@ function unpack(s){
   return{band:+f[1],tot,axes,id:f[0]==='2'?f[7]:'v1'};
 }
 function readInvite(){
+  // 일부 앱은 링크의 # 뒤를 지운다. 그때는 공유 페이지가 판정 구간만 알려준다.
+  const m=/^#from=([0-4])$/.exec(location.hash);
+  if(m)return{band:+m[1],tot:null,axes:[],id:''};
   if(!location.hash.startsWith('#result='))return null;
   // ~ 뒤는 예전 궁합 링크의 상대 결과라 쓰지 않는다.
   return unpack(location.hash.slice(8).split('~')[0]);
@@ -853,9 +881,10 @@ function showInvite(r){
   for(const k of['intro','profile','quiz','result'])$(k).hidden=true;
   $('detail').hidden=true;$('method').hidden=false;$('invite').hidden=false;$('tinfo').hidden=false;
   $('ivd').textContent=NAMES[r.band];$('ivd').style.color=BCOL[r.band];
-  $('icode').innerHTML=chips(r);
-  dial($('idial'),sg(r.tot),'친구의 종합 점수',`친구의 종합 점수 ${sg(r.tot)}, 판정 ${NAMES[r.band]}`);setNeedle($('idial'),r.tot);
-  $('ilead').textContent='나는 어디쯤일까요? 12문항에 답하면 바로 나옵니다.'+(r.tot<SEG[r.band][0]||r.tot>SEG[r.band][1]?' 극좌·극우는 점수뿐 아니라 급진 문항의 답까지 보고 판정하므로, 바늘과 판정이 다를 수 있습니다.':'');
+  $('icode').innerHTML=chips(r);$('icode').hidden=!r.axes.length;
+  if(r.tot===null){dial($('idial'),NAMES[r.band],'친구의 판정',`친구의 판정 ${NAMES[r.band]}`);setNeedle($('idial'),(SEG[r.band][0]+SEG[r.band][1])/2)}
+  else{dial($('idial'),sg(r.tot),'친구의 종합 점수',`친구의 종합 점수 ${sg(r.tot)}, 판정 ${NAMES[r.band]}`);setNeedle($('idial'),r.tot)}
+  $('ilead').textContent='나는 어디쯤일까요? 12문항에 답하면 바로 나옵니다.'+(r.tot!==null&&(r.tot<SEG[r.band][0]||r.tot>SEG[r.band][1])?' 극좌·극우는 점수뿐 아니라 급진 문항의 답까지 보고 판정하므로, 바늘과 판정이 다를 수 있습니다.':'');
   $('join').textContent=quickDone()?'내 결과 보기':st.a.some(v=>v!==null)?'이어서 하기':'나도 1분 테스트하기';
   scrollTo({top:0});
 }
@@ -885,30 +914,42 @@ function drawExtra(r){
   $('sup').innerHTML=L.map(j=>`<li><span class="tag ${Q[j][2]*(st.a[j]??0)<0?'tl':'tr'}">${LAB[(st.a[j]??0)+2]} · ${AX[Q[j][1]]}</span><br>${esc(Q[j][5])}</li>`).join('')||`<li class="mute">${Math.abs(r.tot)>=15?'눈에 띄게 반대 방향으로 고른 문항이 없습니다. 일관된 답변입니다.':'아주 강하게 답한 문항이 없습니다.'}</li>`;
   $('supsub').hidden=!L.length;
 }
-async function drawCard(){
+/* 이미지에 넣는 QR(33×33, 버전 4-M). 주소는 og:url에 #f를 붙인 것이다. 주소가 바뀌면 다시 만들어야 하며, 한 칸이 한 줄(36진수)이다. */
+const QR='3x30a67.207hlc1.2vi5fml.2vl4od9.2vn7dct.20nb5tt.3xbl6yn.elurk.2xpn7uk.xla0kt.2pmw2za.fyilzw.jfxoe0.3pflx6z.q7n6q2.1bj2who.3mok1ip.2ahzh4f.119f0ae.35ph9rz.3t5tarf.1zygwg9.2rj2rs6.2hcvngt.2pb7y7l.dsv11.3x3u05w.20iez33.2vmidbv.2vimqoj.2vqhvxo.209g9gc.3xby2p6'.split('.').map(v=>parseInt(v,36).toString(2).padStart(33,'0'));
+async function drawCard(secret){
   const me=vec(score()),W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;
   // 이미지만 받은 사람도 찾아올 수 있게 주소를 넣는다.
   const site=document.querySelector('meta[property="og:url"]').content.replace(/^https?:\/\/|\/$/g,'');
   const x=c.getContext('2d'),F='"Pretendard Variable",Pretendard,system-ui,sans-serif';
   const put=(s,y,size,weight,color,X=W/2,max=W-120)=>{x.fillStyle=color;do{x.font=`${weight} ${size}px ${F}`}while(x.measureText(s).width>max&&(size-=2)>20);x.fillText(s,X,y)};
   // 글꼴이 글자 조각별로 나뉘어 있어, 카드에 쓸 글자를 먼저 불러온다.
-  try{const s=NAMES.join('')+Object.values(AX).join('')+Object.values(PO).flat().join('')+site+'정치성향테스트의나너는어디쯤일까좌우?';await Promise.all([500,600,700,800].map(w=>document.fonts.load(`${w} 40px "Pretendard Variable"`,s)))}catch(e){}
+  try{const s=NAMES.join('')+Object.values(AX).join('')+Object.values(PO).flat().join('')+site+'정치성향테스트의나내너는어디쯤일것같아까좌우맞혀볼래?,QR을찍으면1분시작';await Promise.all([500,600,700,800].map(w=>document.fonts.load(`${w} 40px "Pretendard Variable"`,s)))}catch(e){}
   x.fillStyle='#0f1419';x.fillRect(0,0,W,H);
   const css=getComputedStyle(document.documentElement),col=BCOL.map(v=>css.getPropertyValue(v.slice(4,-1)).trim());
-  x.textAlign='center';put('정치 성향 테스트',110,36,600,'#9aa4ae');
-  put('나의 정치 성향',250,40,600,'#9aa4ae');put(NAMES[me.band],440,190,800,col[me.band]);
+  x.textAlign='center';put('정치 성향 테스트',96,34,600,'#9aa4ae');
+  put(secret?'내 정치 성향, 어디쯤일 것 같아?':'나의 정치 성향',200,secret?50:40,secret?700:600,secret?'#f2efe8':'#9aa4ae');
+  if(secret)put('맞혀 볼래?',420,170,800,'#f2efe8');else put(NAMES[me.band],380,180,800,col[me.band]);
   // 이미지에는 설명을 넣을 자리가 없으므로 화살표를 판정 구간 안에 둔다.
-  const X=v=>120+(v+100)/200*(W-240),[lo,hi]=SEG[me.band],px=X(Math.min(hi-3,Math.max(lo+3,me.tot)));
-  SEG.forEach(([a,b],k)=>{x.fillStyle=col[k];x.globalAlpha=k===me.band?1:.38;x.fillRect(X(a)+2,580,X(b)-X(a)-4,24)});x.globalAlpha=1;
-  x.fillStyle='#f2efe8';x.beginPath();x.moveTo(px,572);x.lineTo(px-18,540);x.lineTo(px+18,540);x.fill();
-  x.textAlign='left';put('좌',650,32,600,'#9aa4ae',120);x.textAlign='right';put('우',650,32,600,'#9aa4ae',W-120);
-  me.axes.forEach((v,i)=>{const y=780+i*100,L=300,R=780,mid=540,ps=PO[AK[i]],w=Math.abs(v)/200*(R-L);
-    x.textAlign='right';put(ps[0],y+15,44,v<0?750:500,v<0?'#f2efe8':'#7d8791',L-40);
-    x.textAlign='left';put(ps[1],y+15,44,v>0?750:500,v>0?'#f2efe8':'#7d8791',R+40);
-    x.fillStyle='#2a3440';x.fillRect(L,y-11,R-L,22);x.fillStyle=col[v<0?0:4];x.fillRect(v<0?mid-w:mid,y-11,w,22);x.fillStyle='#f2efe8';x.fillRect(mid-2,y-20,4,40)});
-  x.textAlign='center';
-  put('너는 어디쯤일까?',H-100,42,750,'#f2efe8');
-  put(site,H-46,30,500,'#9aa4ae');
+  const X=v=>120+(v+100)/200*(W-240),[lo,hi]=SEG[me.band],px=X(Math.min(hi-3,Math.max(lo+3,me.tot))),by=secret?620:490;
+  SEG.forEach(([a,b],k)=>{x.fillStyle=col[k];x.globalAlpha=secret||k===me.band?1:.38;x.fillRect(X(a)+2,by,X(b)-X(a)-4,secret?56:24)});x.globalAlpha=1;
+  if(secret)SEG.forEach(([a,b],k)=>put(NAMES[k],by+120,34,600,'#c9cfd4',X((a+b)/2),160));
+  else{
+    x.fillStyle='#f2efe8';x.beginPath();x.moveTo(px,by-8);x.lineTo(px-18,by-40);x.lineTo(px+18,by-40);x.fill();
+    x.textAlign='left';put('좌',by+66,32,600,'#9aa4ae',120);x.textAlign='right';put('우',by+66,32,600,'#9aa4ae',W-120);
+    me.axes.forEach((v,i)=>{const y=650+i*88,L=300,R=780,mid=540,ps=PO[AK[i]],w=Math.abs(v)/200*(R-L);
+      x.textAlign='right';put(ps[0],y+15,44,v<0?750:500,v<0?'#f2efe8':'#7d8791',L-40);
+      x.textAlign='left';put(ps[1],y+15,44,v>0?750:500,v>0?'#f2efe8':'#7d8791',R+40);
+      x.fillStyle='#2a3440';x.fillRect(L,y-11,R-L,22);x.fillStyle=col[v<0?0:4];x.fillRect(v<0?mid-w:mid,y-11,w,22);x.fillStyle='#f2efe8';x.fillRect(mid-2,y-20,4,40)});
+  }
+  // 이미지만 전달돼도 테스트로 올 수 있게 QR과 주소를 넣는다. QR 둘레는 네 칸을 비워야 잘 읽힌다.
+  const m=6,qs=m*41,qx=W-120-qs,qy=1010;
+  x.fillStyle='#2a3440';x.fillRect(120,968,W-240,2);
+  x.fillStyle='#fff';x.fillRect(qx,qy,qs,qs);x.fillStyle='#0f1419';
+  QR.forEach((r,i)=>[...r].forEach((b,j)=>{if(b==='1')x.fillRect(qx+(j+4)*m,qy+(i+4)*m,m,m)}));
+  x.textAlign='left';
+  put('너는 어디쯤일까?',1112,64,800,'#f2efe8',120,qx-160);
+  put('QR을 찍으면 1분 테스트 시작',1178,38,600,'#c9cfd4',120,qx-160);
+  put(site,1296,28,500,'#9aa4ae',120,W-240);
   return c;
 }
 dial($('dial0'),'?','당신은 어디에?');
@@ -933,7 +974,9 @@ $('pback').onclick=()=>show('intro',true);
 $('opts').onclick=e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.v)};
 $('back').onclick=()=>{if(st.i>0){st.pend=false;st.i--;drawQ();save()}};
 $('next').onclick=next;
-$('share').onclick=openShare;
+$('share').onclick=$('share2').onclick=openShare;
+$('secret').onchange=e=>prepShare(e.target.checked);
+$('sns').onclick=e=>{if(e.target.closest('a'))hit('share')};
 $('deep').ontoggle=ads;
 $('sbtn').onclick=e=>{const b=e.target.closest('button');if(b)shareBy(b.dataset.k)};
 $('shx').onclick=()=>$('sheet').close();
@@ -977,6 +1020,10 @@ $('bkey').innerHTML=NAMES.map((n,k)=>`<span style="--c:${BCOL[k]}">${n}</span>`)
 $('akey').innerHTML=LAB.map((n,k)=>`<span style="--c:${ACOL[k]}">${n}</span>`).join('');
 
 function route(){
+  if(location.hash==='#f'){
+    leaveInvite();
+    if(!st.a.some(v=>v!==null)){st.via=true;save()}
+  }
   const on=location.hash==='#dashboard';
   document.body.classList.toggle('dmode',on);$('dash').hidden=!on;
   const shared=readInvite();

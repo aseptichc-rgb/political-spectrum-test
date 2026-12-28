@@ -42,7 +42,7 @@ NAMES.forEach((name, k) => {
 <meta name="twitter:description" content="${desc}">
 <meta name="twitter:image" content="${url}og.png">
 <meta name="referrer" content="no-referrer">
-<script>location.replace('../../'+location.hash)</script>
+<script>location.replace('../../'+(location.hash||'#from=${k}'))</script>
 </head>
 <body><p><a href="../../">${SITE}로 이동</a></p></body>
 </html>
