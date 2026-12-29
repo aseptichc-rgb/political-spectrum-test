@@ -800,11 +800,11 @@ function prepShare(secret){
 }
 /* 기기에서 되는 방법만 버튼으로 보여준다. 카카오톡 같은 앱 안의 브라우저는 파일 저장이 안 되어 길게 누르기를 안내한다. */
 function drawShare(){
-  const b=[],send=touch&&typeof navigator.share==='function',f=sh.file;
+  const b=[],send=typeof navigator.share==='function',f=sh.file;
   let files=false;try{files=touch&&!!navigator.canShare?.({files:[f||new File(['x'],'a.png',{type:'image/png'})],text:'a'})}catch(e){}
   sh.files=files;
   if(kakaoReady())b.push(['kakao','카카오톡으로 보내기']);
-  else if(send)b.push(['send','친구에게 링크 보내기']);
+  else if(send)b.push(['send',touch?'친구에게 링크 보내기':'앱으로 바로 공유하기']);
   if(!sh.failed&&files)b.push(['image','이미지와 링크 같이 보내기']);
   b.push(['copy','링크 복사']);
   if(!sh.failed&&!files&&!inApp)b.push(['image','이미지 저장하고 링크 복사']);
