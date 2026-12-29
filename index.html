@@ -758,8 +758,8 @@ function shareData(secret){
   return{title:'정치 성향 테스트',text:`내 정치 성향은 ‘${NAMES[me.band]}’\n\n너는 어디쯤일까? 1분이면 나와`,url:url.href};
 }
 
-/* 카카오톡 공유 버튼은 Kakao Developers의 JavaScript 키를 넣으면 나타난다(README의 ‘카카오톡 공유 켜기’). */
-const KAKAO_KEY='';
+/* Kakao Developers의 JavaScript 키(공개되는 키). 등록한 도메인에서만 동작한다. README의 ‘카카오톡 공유’ */
+const KAKAO_KEY='c375046a35221d57c7419992b722d68c';
 const inApp=/KAKAOTALK|NAVER\(|Instagram|FBAN|FBAV|\bLine\/|; wv\)/i.test(navigator.userAgent),touch=matchMedia('(pointer:coarse)').matches;
 const kakaoReady=()=>!!window.Kakao?.isInitialized?.();
 let kakaoLoad;
@@ -800,11 +800,11 @@ function prepShare(secret){
 }
 /* 기기에서 되는 방법만 버튼으로 보여준다. 카카오톡 같은 앱 안의 브라우저는 파일 저장이 안 되어 길게 누르기를 안내한다. */
 function drawShare(){
-  const b=[],send=touch&&typeof navigator.share==='function',f=sh.file;
+  const b=[],send=typeof navigator.share==='function',f=sh.file;
   let files=false;try{files=touch&&!!navigator.canShare?.({files:[f||new File(['x'],'a.png',{type:'image/png'})],text:'a'})}catch(e){}
   sh.files=files;
   if(kakaoReady())b.push(['kakao','카카오톡으로 보내기']);
-  else if(send)b.push(['send','친구에게 링크 보내기']);
+  else if(send)b.push(['send',touch?'친구에게 링크 보내기':'앱으로 바로 공유하기']);
   if(!sh.failed&&files)b.push(['image','이미지와 링크 같이 보내기']);
   b.push(['copy','링크 복사']);
   if(!sh.failed&&!files&&!inApp)b.push(['image','이미지 저장하고 링크 복사']);
