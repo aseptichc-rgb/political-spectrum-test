@@ -758,8 +758,8 @@ function shareData(secret){
   return{title:'정치 성향 테스트',text:`내 정치 성향은 ‘${NAMES[me.band]}’\n\n너는 어디쯤일까? 1분이면 나와`,url:url.href};
 }
 
-/* 카카오톡 공유 버튼은 Kakao Developers의 JavaScript 키를 넣으면 나타난다(README의 ‘카카오톡 공유 켜기’). */
-const KAKAO_KEY='';
+/* Kakao Developers의 JavaScript 키(공개되는 키). 등록한 도메인에서만 동작한다. README의 ‘카카오톡 공유’ */
+const KAKAO_KEY='c375046a35221d57c7419992b722d68c';
 const inApp=/KAKAOTALK|NAVER\(|Instagram|FBAN|FBAV|\bLine\/|; wv\)/i.test(navigator.userAgent),touch=matchMedia('(pointer:coarse)').matches;
 const kakaoReady=()=>!!window.Kakao?.isInitialized?.();
 let kakaoLoad;

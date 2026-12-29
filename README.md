@@ -19,13 +19,11 @@
 
 학술적으로 표준화·검증된 척도가 아닌 참고용입니다.
 
-## 카카오톡 공유 켜기
+## 카카오톡 공유
 
-‘카카오톡으로 보내기’ 버튼은 키를 넣기 전에는 나오지 않습니다. 그동안은 휴대폰의 공유 메뉴나 링크 복사를 씁니다.
+‘카카오톡으로 보내기’는 [Kakao Developers](https://developers.kakao.com)의 ‘정치 성향 테스트’ 앱(ID 1715730)으로 동작합니다. `index.html`의 `KAKAO_KEY`는 공개되는 JavaScript 키입니다. 어드민 키는 넣지 않습니다.
 
-1. [Kakao Developers](https://developers.kakao.com)에서 앱을 만들고 JavaScript 키의 **JavaScript SDK 도메인**과 **제품 링크 관리 > 웹 도메인**에 `https://aseptichc-rgb.github.io`를 등록합니다.
-2. `index.html`의 `KAKAO_KEY`에 JavaScript 키를 넣습니다(공개되는 키입니다. Admin 키는 넣지 않습니다).
-3. `privacy.html`의 ‘외부 서비스’에 카카오를 더합니다. 공유 창을 열면 카카오 SDK를 불러오면서 IP 주소 같은 기본 접속 정보가 전달되고, ‘카카오톡으로 보내기’를 누르면 공유 내용이 전달된다고 적습니다.
+사이트 주소를 바꾸면 **플랫폼 키 > JavaScript 키 > JavaScript SDK 도메인**과 **제품 링크 관리 > 웹 도메인**에 새 주소를 등록해야 합니다. 키를 비우면 버튼이 사라지고 기기의 공유 메뉴와 링크 복사만 남습니다.
 
 ## 애드센스 켜기
 
