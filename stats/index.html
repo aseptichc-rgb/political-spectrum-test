@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>참여 현황 · 정치 성향 테스트</title>
+<title>참여 현황 · 가치관 여권</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f2efe8,#12161b);--card:light-dark(#fbfaf7,#1a2027);--ink:light-dark(#161a1f,#ebe8e1);--mute:light-dark(#5d646c,#9aa4ae);--line:light-dark(#dcd7cc,#2c3540);
 --start:light-dark(#a9b0b7,#5b6772);--done:light-dark(#0d7a74,#2fb3aa);--b0:#1aa39b;--b1:#7cc7bd;--b2:#9aa3ab;--b3:#e3b56a;--b4:#d1862a}
@@ -43,26 +43,64 @@ details{margin-top:14px;font-size:14px}summary{cursor:pointer;color:var(--mute);
 td,th{padding:6px 4px;border-top:1px solid var(--line);text-align:right;font-weight:400}td:first-child,th:first-child{text-align:left}
 #gate form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}#gate input{flex:1 1 220px}
 [hidden]{display:none!important}
+.section-title{margin:24px 0 12px;font-size:21px}
+#goal{margin-bottom:14px}
+#goal progress{display:block;width:100%;height:16px;accent-color:var(--done);margin:10px 0 12px}
+#goal b{font-size:clamp(26px,4vw,40px);line-height:1.2}
+#goal .ch{margin-bottom:10px}
+select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);padding:7px 9px;border-radius:10px}
+#reach b{font-size:clamp(21px,3.5vw,33px);overflow-wrap:anywhere}
+#cap{padding:12px 0}
+.tw td,.tw th{white-space:nowrap}
+.tw td:first-child,.tw th:first-child{position:sticky;left:0;background:var(--card);padding-right:12px}
+.tw{scrollbar-width:thin}
+.tw + p{margin-top:12px}
+.kpis b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(max-width:540px){
+  .kpis .card{padding:14px 12px}
+  .kpis b,#reach b{font-size:clamp(18px,5.2vw,28px)}
+  .tw{font-size:14px}
+}
 </style>
 </head>
 <body><main>
 <header><div><h1>참여 현황</h1><p class="mute" id="at" role="status">불러오는 중입니다</p></div><button id="re" hidden>새로고침</button></header>
 <section id="gate" class="card" hidden><h2>대시보드 키가 필요합니다</h2><p class="mute">받은 전용 링크로 열거나 키를 붙여넣으세요.</p><form><input id="k" type="password" autocomplete="off" aria-label="대시보드 키"><button>열기</button></form></section>
 <div id="body" hidden>
-<div class="kpis" id="kpis"></div>
+<section id="goal" class="card">
+  <div class="ch"><h2>가치관 여권 · 국내 첫 방문 추정</h2><span class="mute" id="today"></span></div>
+  <b id="domestic"></b> <span class="mute">/ 1,000만 브라우저</span>
+  <progress max="10000000" value="0" aria-label="국내 첫 방문 추정 브라우저" id="target"></progress>
+  <p class="mute">새 여권을 처음 연 브라우저 중 접속 국가가 한국으로 확인된 수입니다. 국적은 확인하지 않으며 기기 변경이나 저장소 초기화로 중복될 수 있습니다.</p>
+  <p class="mute" id="cap" role="status"></p>
+</section>
+<div class="kpis" id="reach"></div>
+<section class="card">
+  <div class="ch"><h2>첫 유입 경로별 참여</h2><small class="mute">좁은 화면에서는 표를 옆으로 밀어 보세요.</small></div>
+  <div class="tw"><table><thead><tr><th>유입 경로</th><th>방문</th><th>시작</th><th>완료</th><th>방문 대비 완료</th></tr></thead><tbody id="channels"></tbody></table></div>
+  <p class="mute" id="challenge-stats"></p>
+  <p class="mute">브라우저당 각 단계를 한 번씩 집계합니다. 공유는 전송 또는 복사 시도 기준이며 상대방의 수신을 확인할 수 없습니다.</p>
+</section>
+<h2 class="section-title">테스트별 추이</h2>
 <div class="grid">
-<section class="card wide"><div class="ch"><h2>날짜별 참여</h2><div class="seg" id="rng"><button data-n="14" aria-pressed="true">14일</button><button data-n="30" aria-pressed="false">30일</button></div></div>
+<section class="card wide"><div class="ch"><select id="series" aria-label="날짜별 참여 테스트">
+  <option value="p-">가치관 여권</option><option value="c-">이전 나라 매칭</option><option value="">정치 성향 테스트</option>
+</select><div class="seg" id="rng"><button data-n="14" aria-pressed="true">14일</button><button data-n="30" aria-pressed="false">30일</button></div></div>
 <div class="key"><span style="--c:var(--start)">시작</span><span style="--c:var(--done)">완료</span></div>
 <div id="days"></div><div class="ax" id="ax"></div>
 <details><summary>날짜별 표 보기</summary><div class="tw"><table><thead><tr><th>날짜</th><th>시작</th><th>완료</th><th>공유</th></tr></thead><tbody id="tb"></tbody></table></div></details></section>
-<section class="card wide"><div class="ch"><h2>버전 비교</h2></div><p class="mute" style="margin-bottom:8px">K는 친구 초대로 완료한 사람의 비율입니다. 사람이 적을 때는 크게 흔들립니다.</p><div class="tw"><table><thead><tr><th>버전</th><th>시작</th><th>완료</th><th>완료율</th><th>공유율</th><th>K</th></tr></thead><tbody id="ver"></tbody></table></div></section>
+<section class="card wide"><div class="ch"><h2>버전 비교</h2></div><p class="mute">초대 비중은 전체 완료 중 친구 링크로 유입된 비율입니다. 공유 시도율은 방문 집계가 있는 새 여권은 방문 대비, 이전 버전은 완료 대비입니다.</p><div class="tw"><table><thead><tr><th>버전</th><th>시작</th><th>완료</th><th>완료율</th><th>공유 시도율</th><th>초대 비중</th></tr></thead><tbody id="ver"></tbody></table></div></section>
+</div>
+<h2 class="section-title">기존 정치 성향 테스트</h2>
+<div class="kpis" id="kpis"></div>
+<div class="grid">
 <section class="card"><div class="ch"><h2>결과 분포</h2></div><p class="mute">첫 완료 기준입니다. 빠른 12문항에서는 극좌·극우를 판정하지 않습니다.</p><div id="bands"></div></section>
 <section class="card"><div class="ch"><h2>정밀 분석 결과 분포</h2></div><p class="mute">36문항을 모두 마친 사람입니다.</p><div id="fulls"></div></section>
 <section class="card"><div class="ch"><h2>연령대별 결과</h2></div><div class="key" data-bands></div><div id="age"></div></section>
 <section class="card"><div class="ch"><h2>성별 결과</h2></div><div class="key" data-bands></div><div id="gen"></div></section>
 </div>
 <p class="mute" style="margin-top:18px">시작·완료·공유는 브라우저마다 처음 한 번만 셉니다. 공유는 공유·복사 버튼을 누른 사람입니다. 날짜는 한국 시간 기준이며, 개인별 기록은 저장하지 않습니다.</p>
-<p class="mute" id="cap" style="margin-top:6px"></p>
+
 </div>
 <div id="tip" hidden></div>
 </main>
@@ -89,10 +127,57 @@ async function load(){
   $('at').textContent=new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})+' 기준 · 5분마다 갱신';draw();
 }
 function draw(){
-  const sum=e=>Object.entries(D).reduce((s,[k,v])=>s+(k.startsWith('day|')&&k.endsWith('|'+e)?v:0),0),s=sum('start'),d=sum('done');
-  $('kpis').innerHTML=[['완료한 사람',f(d),`오늘 ${f(day(kst(0),'done'))}`],['시작한 사람',f(s),`오늘 ${f(day(kst(0),'start'))}`],['완료율',pc(d,s),'시작 대비 완료'],['공유한 사람',f(sum('share')),`완료 대비 ${pc(sum('share'),d)}`],['친구 초대로 완료',f(sum('done-inv')),`확산 지수 K ${d?(sum('done-inv')/d).toFixed(2):'–'} · 1을 넘으면 저절로 퍼짐`],['정밀 분석 완료',f(sum('full')),`완료 대비 ${pc(sum('full'),d)}`]].map(([l,v,n])=>`<div class="card"><span class="mute">${l}</span><b>${v}</b><span class="mute">${n}</span></div>`).join('');
-  $('ver').innerHTML=[['정치 성향',''],['나라 매칭','c-']].map(([n,p])=>{const a=sum(p+'start'),b=sum(p+'done');return `<tr><td>${n}</td><td>${f(a)}</td><td>${f(b)}</td><td>${pc(b,a)}</td><td>${pc(sum(p+'share'),b)}</td><td>${b?(sum(p+'done-inv')/b).toFixed(2):'–'}</td></tr>`}).join('');
-  const w=D.writes30||0;$('cap').textContent=`최근 30일 저장 ${f(w)} / 1,800회`+(w>=1800?' · 무료 한도 보호를 위해 새 집계를 멈췄습니다.':w>=1400?' · 한도에 가까워졌습니다. 다 차면 새 집계가 멈춥니다.':'');$('cap').style.color=w>=1400?'var(--ink)':'';
+  const totals = {};
+  for (const [key, value] of Object.entries(D)) {
+    if (key.startsWith('day|')) {
+      const event = key.split('|')[2];
+      totals[event] = (totals[event] || 0) + value;
+    }
+  }
+  const sum = event => totals[event] || 0;
+  const visitors = sum('p-visit'), kr = sum('p-visit-kr'), goal = 10000000;
+  const starts = sum('p-start'), done = sum('p-done'), invites = sum('p-visit-inv');
+  $('domestic').textContent = f(kr);
+  $('target').value = kr;
+  $('today').textContent = `오늘 +${f(day(kst(0),'p-visit-kr'))} · 달성률 ${(kr * 100 / goal).toLocaleString('ko-KR',{maximumFractionDigits: 5})}%`;
+  const cards = entries => entries.map(([label, value, note]) =>
+    `<div class="card"><span class="mute">${label}</span><b>${value}</b><span class="mute">${note}</span></div>`).join('');
+  $('reach').innerHTML = cards([
+    ['전체 첫 방문', f(visitors), `오늘 ${f(day(kst(0),'p-visit'))}`],
+    ['테스트 시작', f(starts), `방문 대비 ${pc(starts,visitors)}`],
+    ['여권 발급', f(done), `시작 대비 ${pc(done,starts)}`],
+    ['공유 시도', f(sum('p-share')), `방문 대비 ${pc(sum('p-share'),visitors)}`],
+    ['초대로 첫 방문', f(invites), `전체 방문의 ${pc(invites,visitors)}`],
+    ['친구와 비교 완료', f(sum('p-paired')), `발급 대비 ${pc(sum('p-paired'),done)}`]
+  ]);
+  const channels = [
+    ['친구 퀴즈','quiz'],['단톡방 릴레이','relay'],['기존 비교 링크','pair'],['일반 초대','invite'],
+    ['공유 카드 QR','card'],['영상 ① 칼퇴','clip'],['영상 ② 세 번째 친구','clip3'],
+    ['초대 정보 누락·오류','broken'],['직접 및 기타','direct']
+  ];
+  $('channels').innerHTML = channels.map(([title,key]) => {
+    const v = sum('p-visit-'+key), s = sum('p-start-'+key), d = sum('p-done-'+key);
+    return `<tr><td>${title}</td><td>${f(v)}</td><td>${f(s)}</td><td>${f(d)}</td><td>${pc(d,v)}</td></tr>`;
+  }).join('');
+  $('challenge-stats').textContent = `첫 공유가 퀴즈인 브라우저 ${f(sum('p-share-quiz'))} · 퀴즈 응답 ${f(sum('p-guess'))} · 이미지 저장 시도 ${f(sum('p-save'))} · 16문항 완료 ${f(sum('p-full'))}`;
+  const s = sum('start'), d = sum('done');
+  $('kpis').innerHTML = cards([
+    ['완료',f(d),`오늘 ${f(day(kst(0),'done'))}`],['시작',f(s),`오늘 ${f(day(kst(0),'start'))}`],
+    ['완료율',pc(d,s),'시작 대비 완료'],['공유 시도',f(sum('share')),`완료 대비 ${pc(sum('share'),d)}`],
+    ['친구 초대로 완료',f(sum('done-inv')),`완료 중 ${pc(sum('done-inv'),d)}`],
+    ['정밀 분석 완료',f(sum('full')),`완료 대비 ${pc(sum('full'),d)}`]
+  ]);
+  $('ver').innerHTML = [['가치관 여권','p-'],['이전 나라 매칭','c-'],['정치 성향','']].map(([name,p]) => {
+    const a = sum(p+'start'), b = sum(p+'done');
+    return `<tr><td>${name}</td><td>${f(a)}</td><td>${f(b)}</td><td>${pc(b,a)}</td><td>${pc(sum(p+'share'), p === 'p-' ? visitors : b)}</td><td>${pc(sum(p+'done-inv'),b)}</td></tr>`;
+  }).join('');
+  const w = D.writes30 || 0;
+  if (D.storage === 'redis') {
+    $('cap').textContent = 'Redis 집계 중' + (D.includesBlob ? ' · 이전 Blob 집계 포함' : '');
+  } else {
+    $('cap').textContent = `최근 30일 Blob 저장 ${f(w)} / 1,800회` +
+      (w >= 1800 ? ' · 저장 한도에 도달해 새 집계를 멈췄습니다.' : w >= 1400 ? ' · 저장 한도에 가까워졌습니다.' : '');
+  }
   days();
   const dist=(id,key)=>{const bn=B.map((_,k)=>D[key+'|'+k]||0),t=bn.reduce((a,b)=>a+b,0),mx=Math.max(1,...bn);
   $(id).innerHTML=B.map((n,k)=>`<div class="row"><span>${n}</span><div class="bar">${bn[k]?`<i style="width:${bn[k]/mx*100}%;background:var(--b${k})"></i>`:''}</div><span class="n"><b>${f(bn[k])}명</b> ${pc(bn[k],t)}</span></div>`).join('')};
@@ -100,12 +185,14 @@ function draw(){
   const grp=(id,L)=>{$(id).innerHTML=L.map((n,g)=>{const c=B.map((_,k)=>D[`${id}|${g}|${k}`]||0),m=c.reduce((a,b)=>a+b,0);return `<div class="row"><span>${n}</span><div class="bar">${c.map((v,k)=>v?`<i tabindex="0" data-t="${n} · ${B[k]}\n${f(v)}명 (${pc(v,m)})" style="flex:${v};background:var(--b${k})"></i>`:'').join('')}</div><span class="n"><b>${f(m)}명</b></span></div>`}).join('')};
   grp('age',A);grp('gen',G);
 }
+$('series').onchange = days;
 function days(){
-  const L=Array.from({length:N},(_,i)=>kst(N-1-i)),mx=Math.max(1,...L.flatMap(d=>[day(d,'start'),day(d,'done')]));
-  $('days').innerHTML=`<span class="max">${f(mx)}명</span>`+L.map(d=>{const s=day(d,'start'),c=day(d,'done'),x=(v,k)=>`<i style="height:${v/mx*100}%;background:var(--${k})"></i>`;return `<div class="d" tabindex="0" data-t="${md(d)}\n시작 ${f(s)} · 완료 ${f(c)} · 공유 ${f(day(d,'share'))}">${x(s,'start')}${x(c,'done')}</div>`}).join('');
+  const series = (date, event) => day(date, $('series').value + event);
+  const L=Array.from({length:N},(_,i)=>kst(N-1-i)),mx=Math.max(1,...L.flatMap(d=>[series(d,'start'),series(d,'done')]));
+  $('days').innerHTML=`<span class="max">${f(mx)}</span>`+L.map(d=>{const s=series(d,'start'),c=series(d,'done'),x=(v,k)=>`<i style="height:${v/mx*100}%;background:var(--${k})"></i>`;return `<div class="d" tabindex="0" data-t="${md(d)}\n시작 ${f(s)} · 완료 ${f(c)} · 공유 ${f(series(d,'share'))}">${x(s,'start')}${x(c,'done')}</div>`}).join('');
   $('ax').innerHTML=`<span>${md(L[0])}</span><span>오늘</span>`;
   const all=[...new Set(Object.keys(D).filter(k=>k.startsWith('day|')).map(k=>k.split('|')[1]))].sort().reverse();
-  $('tb').innerHTML=all.map(d=>`<tr><td>${d}</td><td>${f(day(d,'start'))}</td><td>${f(day(d,'done'))}</td><td>${f(day(d,'share'))}</td></tr>`).join('')||'<tr><td colspan="4">아직 참여가 없습니다</td></tr>';
+  $('tb').innerHTML=all.map(d=>`<tr><td>${d}</td><td>${f(series(d,'start'))}</td><td>${f(series(d,'done'))}</td><td>${f(series(d,'share'))}</td></tr>`).join('')||'<tr><td colspan="4">아직 참여가 없습니다</td></tr>';
 }
 const tip=e=>{const t=e.target.closest?.('[data-t]'),b=$('tip');if(!t){b.hidden=true;return}b.textContent=t.dataset.t;b.hidden=false;const r=t.getBoundingClientRect();b.style.left=Math.max(8,Math.min(innerWidth-b.offsetWidth-8,r.left+r.width/2-b.offsetWidth/2))+'px';b.style.top=Math.max(8,r.top-b.offsetHeight-8)+'px'};
 for(const n of['pointerover','focusin','click'])addEventListener(n,tip);addEventListener('scroll',()=>$('tip').hidden=true,{passive:true});
