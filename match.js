@@ -17,7 +17,9 @@ const questions=[
 ['에너지와 시간','서머타임','해가 길어지는 계절, 시계를 한 시간 앞당길까요?','저녁 햇빛을 더 즐길 수 있지만 해마다 두 차례 시계를 바꿔야 해요.',['연중 같은 시간을 유지한다','계절에 맞춰 시계를 조정한다'],'','주요 지역의 계절별 시간제 운영 여부. 국가 내 예외가 있습니다.'],
 ['정치 참여','투표 연령','생애 첫 총선 투표권은 몇 살부터 주는 게 좋을까요?','전국 단위 의회 선거에서 일반 유권자에게 적용할 최소 연령을 골라보세요.',[16,17,18,21],'세','국회의원 선거 일반 기준. 지방선거와 혼인 등 예외는 제외합니다.']
 ];
-const sequence=[0,1,14,2,4,3,13,5,6,7,15,8,9,10,11,12];
+// Answer storage follows the original policy columns, independent of presentation order.
+const sequence=[1,0,2,14,13,15,8,4,3,5,6,7,9,10,11,12];
+const quickLength=8;
 function fit(i,a,b){
  if(a==null||b==null)return null;
  const scale=questions[i][4];

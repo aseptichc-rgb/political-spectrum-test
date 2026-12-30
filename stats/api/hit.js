@@ -2,6 +2,45 @@ import { add, kstDay } from '../lib/store.js';
 
 const ORIGIN = 'https://aseptichc-rgb.github.io';
 const int = (v, n) => Number.isInteger(v) && v >= 0 && v < n;
+const previous = new Set(['start', 'done', 'share', 'full', 'c-start', 'c-done', 'c-share']);
+const passport = new Set(['c-visit', 'c-guess', 'c-start', 'c-done', 'c-full', 'c-share', 'c-save', 'c-paired']);
+const channels = new Set(['direct', 'quiz', 'pair', 'relay', 'invite', 'card', 'clip', 'clip3', 'broken']);
+const modes = new Set(['quiz', 'relay', 'result', 'reply', 'hidden']);
+
+// Keep the new funnel separate from the earlier 16-question-only passport.
+export function counterFields(body, inKorea, day = kstDay()) {
+  if (!body || typeof body !== 'object') return null;
+  const prefix = `day|${day}|`;
+  if (body.v === 2) {
+    if (!passport.has(body.e) || !channels.has(body.source)) return null;
+    const event = body.e.slice(2);
+    const field = prefix + 'p-' + event;
+    const fields = [field];
+    if (event === 'visit' && inKorea) fields.push(field + '-kr');
+    if (['visit', 'start', 'done'].includes(event)) {
+      fields.push(field + '-' + body.source);
+      if (['quiz', 'pair', 'relay', 'invite', 'card'].includes(body.source)) fields.push(field + '-inv');
+    }
+    if (event === 'share') {
+      if (!modes.has(body.mode)) return null;
+      fields.push(field + '-' + body.mode);
+    }
+    return fields;
+  }
+
+  if (!previous.has(body.e)) return null;
+  const fields = [prefix + body.e];
+  if (body.inv === 1 && /^(c-)?(start|done)$/.test(body.e)) fields.push(prefix + body.e + '-inv');
+  if (body.e === 'full') {
+    if (!int(body.band, 5)) return null;
+    fields.push(`full|${body.band}`);
+  }
+  if (body.e === 'done') {
+    if (!int(body.band, 5) || !int(body.age, 7) || !int(body.gen, 4)) return null;
+    fields.push(`band|${body.band}`, `age|${body.age}|${body.band}`, `gen|${body.gen}|${body.band}`);
+  }
+  return fields;
+}
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', ORIGIN);
@@ -9,31 +48,18 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).end();
   if (req.headers.origin !== ORIGIN) return res.status(403).end();
-  let b;
+  let body;
   try {
-    b = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+    body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
   } catch {
     return res.status(400).end();
   }
-  if (!b || !['start', 'done', 'share', 'full', 'c-start', 'c-done', 'c-share'].includes(b.e)) return res.status(400).end();
-  const fields = [`day|${kstDay()}|${b.e}`];
-  // c-로 시작하는 것은 나라 매칭 시험판(country/)이다.
-  // 친구 링크로 들어온 사람은 따로 한 번 더 센다. done-inv ÷ done이 초대로 들어온 비율이다.
-  if (b.inv === 1 && /^(c-)?(start|done)$/.test(b.e)) fields.push(`day|${kstDay()}|${b.e}-inv`);
-  if (b.e === 'full') {
-    if (!int(b.band, 5)) return res.status(400).end();
-    fields.push(`full|${b.band}`);
-  }
-  if (b.e === 'done') {
-    if (!int(b.band, 5) || !int(b.age, 7) || !int(b.gen, 4)) return res.status(400).end();
-    // 연령대와 성별을 서로 엮지 않고 따로 더한다.
-    fields.push(`band|${b.band}`, `age|${b.age}|${b.band}`, `gen|${b.gen}|${b.band}`);
-  }
+  const fields = counterFields(body, req.headers['x-vercel-ip-country'] === 'KR');
+  if (!fields) return res.status(400).end();
   try {
     await add(fields);
     res.status(204).end();
-  } catch (e) {
-    console.error(e.message);
+  } catch {
     res.status(503).end();
   }
 }
