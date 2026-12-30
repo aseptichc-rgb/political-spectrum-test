@@ -50,6 +50,6 @@ NAMES.forEach((name, k) => {
   shot(`<div style="flex:1;padding-left:70px"><div class="k">나의 정치 성향</div><div style="font-size:124px;font-weight:800;line-height:1.15;margin:12px 0 40px;color:${COL[k]}">${name}</div><div class="b">너는 어디쯤일까?</div></div>${dial(k)}`, `${dir}/og.png`);
 });
 shot(`<div style="flex:1;padding-left:70px"><div class="k">${SITE}</div><div style="font-size:84px;font-weight:800;line-height:1.14;margin:14px 0 20px">나는 좌우<br>어디쯤일까?</div>
-<div style="font-size:32px;color:#c9cfd4;margin-bottom:36px;white-space:nowrap">12문항으로 보는 내 정치 성향</div><div class="b">1분이면 나와요</div></div>${dial()}`, 'og.png');
+<div style="font-size:32px;color:#c9cfd4;margin-bottom:36px;white-space:nowrap">12문항으로 보는 내 정치 성향</div><div class="b">1분이면 나와요</div></div>${dial()}`, 'classic-og.png');
 await renderAll();
 console.log('공유 페이지', NAMES.length, '개와 og.png를 만들었습니다.');
