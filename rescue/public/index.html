@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#f5f3ff" />
+    <meta name="referrer" content="no-referrer" />
+    <title>잘못 보냈다! · 10초 수습왕</title>
+    <meta
+      name="description"
+      content="다른 방에 보낸 메시지, 10초 안에 딱 한 줄로 수습해 봐. 친구와 같은 상황에서 다른 변명을 겨루는 순발력 게임."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="잘못 보냈다! 너라면 10초 안에 뭐라고 할래?" />
+    <meta
+      property="og:description"
+      content="수습은 딱 한 줄. AI 점수를 겨루고 웃긴 답변을 명예의 전당에 올려 봐."
+    />
+    <meta property="og:image" content="/assets/challenge.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="단톡방에 잘못 보낸 한마디. 10초 안에 한 줄로 수습해!" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/assets/challenge.png" />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" href="assets/body.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="game.css" />
+    <link rel="stylesheet" href="mobile.css" />
+  </head>
+  <body>
+    <svg id="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="bolt" viewBox="0 0 24 24">
+        <path d="M13.7 2 4 13h7L10 22 21 10h-8Z" fill="currentColor" stroke="currentColor" />
+      </symbol>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="13.5" r="8.3" />
+        <path d="M10 2h4M12 12.8l3.5-3.6M18 6.5l1.8-1.8" />
+      </symbol>
+      <symbol id="paper" viewBox="0 0 24 24">
+        <rect x="4" y="3" width="16" height="18" rx="2.4" />
+        <path d="M8.4 8.5h7.2M8.4 12h7.2m-7.2 3.5h4" />
+      </symbol>
+      <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+      <symbol id="send" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7" /></symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v12l-5-5m5 5 5-5" /></symbol>
+      <symbol id="vs" viewBox="0 0 24 24">
+        <circle cx="8.5" cy="8" r="3.9" />
+        <path d="M2 20c.2-8 13.3-8 13.5 0m0-16a4 4 0 0 1 0 8m1 3c3.4 0 5 2.5 5 5" />
+      </symbol>
+      <symbol id="repeat" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 6M4 4v7h7" /></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10" /></symbol>
+      <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 6c5-6 15-2 9 6Z" /></symbol>
+      <symbol id="cup" viewBox="0 0 24 24">
+        <path d="M6 3h12v5c0 10-12 10-12 0zM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 16v4m-5 1h10" />
+      </symbol>
+      <symbol id="bubble" viewBox="0 0 24 24">
+        <path d="M19 3H5Q2 3 2 6v10q0 3 3 3h2l5 3v-3h7q3 0 3-3V6q0-3-3-3Z" />
+        <path d="M7 10h.1m4.9 0h.1m4.9 0h.1" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="M6 3v18l15-9z" fill="currentColor" /></symbol>
+      <symbol id="share" viewBox="0 0 24 24">
+        <path d="m4 12 15-7M4 12l15 7" />
+        <g fill="currentColor">
+          <circle cx="5" cy="12" r="3" />
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="18" cy="19" r="3" />
+        </g>
+      </symbol>
+    </svg>
+    <img hidden id="cast" src="assets/cast.webp" alt="" />
+    <div class="screen">
+      <header id="header">
+        <button class="brand" id="brand">
+          <span class="mark"
+            ><svg class="i" aria-hidden="true"><use href="#bolt" /></svg></span
+          >10초 수습왕
+        </button>
+        <nav aria-label="주요 화면" id="tabs">
+          <button data-tab="game" aria-current="page">게임하기</button>
+          <button data-tab="feed">답변 구경</button>
+          <button data-tab="hall">
+            <svg class="i" aria-hidden="true"><use href="#cup" /></svg>명예의 전당
+          </button>
+        </nav>
+        <button id="open-plan" class="paper">
+          <svg class="i" aria-hidden="true"><use href="#paper" /></svg>게임 방법
+        </button>
+        <div id="progress" hidden></div>
+      </header>
+      <main id="app"><p class="loading">채팅방 여는 중…</p></main>
+      <noscript>게임을 시작하려면 JavaScript가 필요합니다.</noscript>
+    </div>
+    <div id="toast" hidden role="status"></div>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="head">
+        <h2 id="dialog-title" tabindex="-1"></h2>
+        <button class="close" aria-label="닫기" id="close-dialog">
+          <svg class="i" aria-hidden="true"><use href="#x" /></svg>
+        </button>
+      </div>
+      <section id="dialog-body"></section>
+    </dialog>
+    <dialog id="download" aria-labelledby="stitle">
+      <div class="head">
+        <b id="stitle">캡처 카드</b
+        ><button id="close-save" class="close" aria-label="저장 창 닫기">
+          <svg class="i" aria-hidden="true"><use href="#x" /></svg>
+        </button>
+      </div>
+      <div class="share">
+        <p>네가 쓴 문장이 그대로 보여. 개인 정보가 없는지 확인해 줘.</p>
+        <img id="preview" alt="저장할 가상 채팅 카드 미리보기" /><a
+          download="10초-수습왕.png"
+          id="get"
+          class="primary"
+          ><svg class="i" aria-hidden="true"><use href="#save" /></svg>이미지 저장</a
+        ><small>저장 창이 안 뜨면 이미지를 길게 눌러 봐.</small>
+      </div>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
