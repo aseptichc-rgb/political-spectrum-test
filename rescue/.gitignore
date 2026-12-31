@@ -1,0 +1,13 @@
+node_modules/
+.data/
+dist/
+.env
+.env.*
+!.env.example
+.vercel/
+*.log
+*.db
+*.db-*
+*.sqlite*
+test-results/
+playwright-report/

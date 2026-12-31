@@ -1,0 +1,733 @@
+@media (max-width: 930px) {
+  .screen {
+    width: calc(100% - 44px);
+  }
+  #tabs {
+    gap: 4px;
+  }
+  #tabs button {
+    font-size: 15px;
+    padding: 8px 12px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .hero {
+    margin-inline: 1%;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .hero h1 {
+    font-size: clamp(72px, 10vw, 94px);
+  }
+  .hero .actions {
+    max-width: 310px;
+    margin-top: 18px;
+  }
+  .hero .primary {
+    font-size: 21px;
+    min-height: 63px;
+  }
+  .float {
+    padding: 9px 13px;
+    gap: 8px;
+  }
+  .float.bottom {
+    padding: 7px 14px 7px 8px;
+  }
+  .float .avatar {
+    width: 38px;
+    height: 38px;
+  }
+  .cast-line .i {
+    display: none;
+  }
+  .cast-line button {
+    gap: 10px;
+  }
+  .cast-line .avatar {
+    width: 46px;
+    height: 46px;
+  }
+  .cast-line b {
+    font-size: 17px;
+  }
+  .scores {
+    gap: 16px;
+  }
+  .verdict,
+  .recap {
+    padding: 24px 20px;
+  }
+}
+@media (max-width: 740px) {
+  .screen {
+    width: min(100% - 32px, 560px);
+    padding-bottom: max(env(safe-area-inset-bottom), 26px);
+  }
+  #header {
+    display: flex;
+    min-height: 0;
+    padding: 12px 0 10px;
+    justify-content: space-between;
+    gap: 7px 8px;
+    flex-wrap: wrap;
+    border-bottom: 0;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .mark {
+    width: 30px;
+    height: 29px;
+    border-radius: 9px;
+    margin-left: 2px;
+  }
+  .mark:before {
+    bottom: -5px;
+    left: 6px;
+    width: 6px;
+    height: 6px;
+  }
+  .mark .i {
+    width: 21px;
+    height: 21px;
+  }
+  .paper {
+    font-size: 14px;
+    gap: 5px;
+  }
+  #tabs {
+    width: 100%;
+    order: 4;
+    display: grid;
+    grid-template-columns: 0.95fr 0.95fr 1.25fr;
+    padding: 3px;
+    border-radius: 16px;
+    gap: 0;
+    background: #e1e2f7;
+  }
+  #tabs[hidden] {
+    display: none;
+  }
+  #tabs button {
+    padding: 9px 2px;
+    min-height: 41px;
+    border-radius: 13px;
+    gap: 5px;
+    font-size: 15px;
+    white-space: nowrap;
+    color: #4b4d6b;
+  }
+  #tabs button[aria-current] {
+    color: white;
+  }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    text-align: center;
+    margin: clamp(16px, 2.6svh, 34px) 0 0;
+  }
+  .hero .intro,
+  .hero .actions {
+    align-self: center;
+    width: 100%;
+  }
+  .tag {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+  .hero h1 {
+    font-size: clamp(43px, 13.9vw, 74px);
+    line-height: 1.14;
+    margin: 16px auto 12px;
+    white-space: nowrap;
+  }
+  .hero h1 br {
+    display: none;
+  }
+  .hero h1 em {
+    margin-left: 0.15em;
+  }
+  .hero h1 em span {
+    margin-left: 2px;
+  }
+  .hero .lead {
+    line-height: 1.45;
+    font-size: 18px;
+  }
+  .hero .lead br {
+    display: block;
+  }
+  .poster {
+    width: min(100%, 365px);
+    height: clamp(224px, 32svh, 306px);
+    margin: 11px auto 15px;
+    display: grid;
+    justify-items: center;
+  }
+  .poster:before {
+    inset: 9% 14% 7% 13%;
+  }
+  .poster .panic {
+    margin: 0;
+    height: 98%;
+    width: auto;
+    position: absolute;
+    top: 0;
+  }
+  .float {
+    border-radius: 14px;
+    gap: 6px;
+    font-size: 15px;
+    border-width: 1.6px;
+    box-shadow: 0 3px var(--ink);
+    padding: 7px 11px;
+    max-width: 70%;
+  }
+  .float.top {
+    top: 1.5%;
+    right: 1%;
+  }
+  .read {
+    font-size: 11px;
+  }
+  .float.bottom {
+    left: 2%;
+    bottom: 1%;
+    padding: 5px 10px 5px 6px;
+  }
+  .float .avatar {
+    width: 34px;
+    height: 34px;
+  }
+  .float .dots {
+    margin-left: 0;
+    gap: 3px;
+  }
+  .dots i {
+    width: 5px;
+    height: 5px;
+  }
+  .hero .actions {
+    margin-top: 6px;
+    max-width: 379px;
+  }
+  .hero .primary {
+    font-size: 20px;
+    min-height: 58px;
+  }
+  .hero .actions small {
+    margin-top: 14px;
+    font-size: 13px;
+  }
+  .cast-line {
+    margin-top: 24px;
+    padding: 15px 0;
+    border-radius: 19px;
+  }
+  .cast-line button {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+    padding: 1px 3px;
+  }
+  .cast-line i {
+    font-size: 11px;
+    margin-bottom: 2px;
+  }
+  .cast-line b {
+    font-size: 14px;
+  }
+  .cast-line .avatar {
+    width: 42px;
+    height: 42px;
+  }
+  .fine {
+    margin-top: 4px;
+    padding: 0 7px;
+    font-size: 13px;
+  }
+  .narrow,
+  .stream,
+  .scores {
+    margin: 24px auto 0;
+  }
+  .narrow,
+  .recap,
+  .verdict,
+  .empty {
+    border-radius: 22px;
+  }
+  .narrow {
+    padding: 28px 19px;
+  }
+  .narrow h1,
+  .score-title h1,
+  .stream-title h1 {
+    font-size: 29px;
+  }
+  .narrow .avatar {
+    margin-bottom: 8px;
+  }
+  .scores {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    max-width: 475px;
+  }
+  #duel {
+    padding: 17px 13px;
+  }
+  #duel h2 {
+    font-size: 19px;
+  }
+  .versus {
+    gap: 8px;
+  }
+  .versus p {
+    font-size: 15px;
+    padding: 10px;
+  }
+  .score-title {
+    margin-bottom: 0;
+  }
+  .score-title h1 {
+    margin-top: 11px;
+  }
+  .recap,
+  .verdict {
+    padding: 18px 19px;
+  }
+  .recap .exchange {
+    gap: 7px;
+    margin-top: 13px;
+  }
+  .exchange .line-answer {
+    padding: 12px 14px;
+    border-radius: 12px;
+  }
+  .exchange p {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .line-answer b {
+    font-size: 19px;
+  }
+  .ai {
+    margin: 17px 0;
+  }
+  .incoming .avatar {
+    width: 42px;
+    height: 42px;
+  }
+  .incoming .bubble {
+    padding: 10px 13px;
+  }
+  #publication:not(:empty) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+  #publication small {
+    margin: 0;
+    font-size: 12px;
+  }
+  .compact {
+    padding: 8px 12px;
+    font-size: 14px;
+    gap: 5px;
+  }
+  .verdict .row {
+    gap: 4px;
+  }
+  .big {
+    font-size: 59px;
+  }
+  .big span {
+    font-size: 16px;
+  }
+  .verdict h2 {
+    font-size: 16px;
+  }
+  .seal {
+    font-size: 15px;
+    padding: 7px 12px;
+  }
+  .breakdown {
+    margin: 15px 0;
+    gap: 6px;
+  }
+  .verdict > .plain {
+    margin: 10px 0 -5px;
+  }
+  .utilities {
+    gap: 8px;
+    padding: 10px 0 12px;
+  }
+  .utilities button {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .utilities button + button:before {
+    left: -4px;
+  }
+  .unrated {
+    padding: 15px 4px;
+  }
+  .unrated h2 {
+    font-size: 27px;
+  }
+  .set-list button {
+    gap: 8px;
+    font-size: 15px;
+  }
+  .set-list .avatar {
+    width: 40px;
+    height: 40px;
+    margin: 0;
+  }
+  .set-list .i {
+    width: 15px;
+  }
+  .stream-title p,
+  .empty p {
+    font-size: 15px;
+    margin: 9px auto 0;
+    max-width: 320px;
+  }
+  .stream-title h1 .i {
+    width: 31px;
+  }
+  .controls {
+    flex-direction: column;
+    margin: 17px 0;
+    gap: 12px;
+    align-items: start;
+  }
+  .orders {
+    gap: 3px;
+  }
+  .orders button {
+    font-size: 15px;
+    padding: 6px 12px;
+  }
+  .chooser {
+    max-width: 100%;
+    width: 100%;
+  }
+  .chooser select {
+    flex: 1;
+    font-size: 16px;
+  }
+  .post {
+    padding: 17px 17px 14px;
+    border-radius: 20px;
+  }
+  .post .exchange {
+    margin-top: 14px;
+    gap: 9px;
+  }
+  .post-top {
+    gap: 8px;
+  }
+  .post-top .avatar {
+    width: 39px;
+    height: 39px;
+  }
+  .post-who h2 {
+    font-size: 16px;
+  }
+  .post-who small {
+    font-size: 12px;
+  }
+  .post-foot {
+    padding-top: 11px;
+  }
+  .post-foot .duel-link {
+    font-size: 13px;
+  }
+  .post-foot:has(.duel-link) {
+    gap: 6px;
+  }
+  .post-foot:has(.duel-link) .challenge {
+    font-size: 14px;
+  }
+  .post-foot:has(.duel-link) .vote {
+    min-width: 60px;
+    padding: 4px 9px;
+  }
+  .manage {
+    font-size: 13px;
+    min-width: 39px;
+  }
+  .judgment {
+    margin: 5px 0;
+  }
+  .rank {
+    width: 29px;
+    height: 29px;
+    font-size: 15px;
+  }
+  .award {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .award .i {
+    width: 16px;
+  }
+  dialog {
+    padding: 0 19px 21px;
+  }
+  dialog h2,
+  dialog .head b {
+    font-size: 20px;
+  }
+  .guide {
+    font-size: 15px;
+  }
+  .dialog-actions {
+    gap: 10px;
+  }
+  .dialog-actions button {
+    padding: 10px 8px;
+  }
+}
+/* Keep the input, the two messages and timer visible when a phone keyboard opens. */
+@media (max-width: 740px), (max-height: 700px) {
+  body[data-view='play'] .screen {
+    padding: 0;
+    width: min(100%, 600px);
+  }
+  body[data-view='play'] #header {
+    display: flex;
+    min-height: 0;
+    justify-content: space-between;
+    padding: 0 18px;
+    height: clamp(41px, calc(var(--view-height, 100svh) * 0.085), 62px);
+  }
+  body[data-view='play'] .brand {
+    font-size: 18px;
+  }
+  .playbox {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px 20px 0 0;
+    box-shadow: none;
+    border-width: 1.8px 0 0;
+    min-height: calc(var(--view-height, 100svh) - clamp(41px, var(--view-height, 100svh) * 0.085, 62px));
+  }
+  .room {
+    padding: 13px 18px;
+    gap: 10px;
+  }
+  .room h1 {
+    font-size: 20px;
+  }
+  .room .avatar {
+    width: 41px;
+    height: 41px;
+  }
+  .room h1 + span {
+    font-size: 13px;
+  }
+  .time {
+    font-size: 26px;
+  }
+  .rail {
+    height: 7px;
+  }
+  .chat {
+    min-height: 0;
+    flex: 1;
+    padding: 19px 17px;
+  }
+  .setup {
+    font-size: 14px;
+  }
+  #talk {
+    margin-top: 17px;
+  }
+  .bubble {
+    font-size: 17px;
+    padding: 11px 15px;
+  }
+  .write {
+    padding: 15px 15px max(14px, env(safe-area-inset-bottom));
+  }
+  .write small {
+    font-size: 13px;
+  }
+  .task {
+    font-size: 16px;
+  }
+  #compose {
+    margin: 10px 0;
+    padding: 5px;
+    gap: 5px;
+  }
+  #count {
+    font-size: 13px;
+  }
+  #answer {
+    font-size: 16px;
+    padding-left: 6px;
+  }
+}
+body.keyboard[data-view='play'] {
+  & #header {
+    height: 36px;
+  }
+  & .brand,
+  & #progress {
+    font-size: 14px;
+    min-height: 0;
+  }
+  & .mark {
+    width: 20px;
+    height: 20px;
+    border-radius: 7px;
+    border-width: 1px;
+  }
+  & .mark .i {
+    width: 15px;
+  }
+  & .mark:before {
+    display: none;
+  }
+  .playbox {
+    min-height: calc(var(--view-height, 100svh) - 36px);
+  }
+  .room {
+    padding: 6px 15px;
+  }
+  .room .avatar {
+    width: 34px;
+    height: 34px;
+  }
+  .room h1 {
+    font-size: 17px;
+  }
+  .room h1 + span,
+  .write small {
+    display: none;
+  }
+  .rail {
+    height: 5px;
+  }
+  .time {
+    font-size: 22px;
+  }
+  .chat {
+    padding: 11px 14px;
+  }
+  #talk,
+  .chat .incoming {
+    margin-top: 8px;
+  }
+  .chat .incoming b {
+    margin-bottom: 2px;
+    font-size: 13px;
+  }
+  .chat .bubble {
+    padding: 8px 12px;
+    font-size: 16px;
+  }
+  .setup {
+    font-size: 13px;
+  }
+  .write {
+    padding: 8px 12px;
+  }
+  #compose {
+    margin: 5px 0 0;
+    padding: 3px;
+  }
+  .task {
+    font-size: 15px;
+  }
+  #answer,
+  .send {
+    height: 40px;
+    min-height: 40px;
+  }
+  .send {
+    width: 40px;
+  }
+}
+@media (max-width: 359px) {
+  .screen {
+    width: calc(100% - 24px);
+  }
+  #tabs button,
+  .cast-line b {
+    font-size: 13px;
+  }
+  .cast-line .avatar {
+    width: 36px;
+    height: 36px;
+  }
+  .post,
+  .verdict,
+  .recap {
+    padding-inline: 13px;
+  }
+  .post-top {
+    gap: 6px;
+  }
+  .post-foot:has(.duel-link) .challenge .i,
+  .duel-link .i {
+    display: none;
+  }
+  .exchange p {
+    font-size: 15px;
+  }
+  .exchange .line-answer b {
+    font-size: 17px;
+  }
+  .utilities button {
+    font-size: 13px;
+  }
+  .room h1 {
+    font-size: 17px;
+  }
+  #answer::placeholder {
+    font-size: 14px;
+  }
+  .empty {
+    padding: 10px 15px 28px;
+  }
+  .set-list .i {
+    display: none;
+  }
+}
+body.tiny[data-view='play'] {
+  & #header,
+  .playbox .room .avatar {
+    display: none;
+  }
+  .playbox {
+    min-height: var(--view-height, 100svh);
+    border-radius: 0;
+  }
+  .chat .incoming .avatar {
+    width: 31px;
+    height: 31px;
+  }
+  .chat {
+    padding: 6px 14px;
+  }
+  .room {
+    padding: 2px 14px;
+  }
+  .setup {
+    font-size: 12px;
+  }
+  .write {
+    padding: 4px 10px 6px;
+  }
+}
